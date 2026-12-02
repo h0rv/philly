@@ -451,13 +451,23 @@ class Philly:
                 return 0
 
             elif backend == BackendType.ARCGIS:
-                # Use returnCountOnly
-                count_query = build_arcgis_query(url, where=where or "1=1")
-                count_query += "&returnCountOnly=true"
-                resp = await client.get(count_query)
+                resource_url = httpx.URL(url)
+                count_url = resource_url.copy_merge_params(
+                    {
+                        "f": "json",
+                        "returnCountOnly": "true",
+                        "where": where or resource_url.params.get("where") or "1=1",
+                    }
+                )
+                resp = await client.get(count_url)
                 resp.raise_for_status()
-                data = resp.json()
-                return int(data.get("count", 0))
+                match resp.json():
+                    case {"error": error}:
+                        raise ValueError(f"ArcGIS count query failed: {error}")
+                    case {"count": count} if type(count) is int and count >= 0:
+                        return count
+                    case _:
+                        raise ValueError("ArcGIS response is missing a valid count")
 
             else:
                 # Fall back to loading and counting
