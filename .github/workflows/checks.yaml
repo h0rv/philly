@@ -11,15 +11,29 @@ concurrency:
 jobs:
   python:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v8.0.0
         with:
-          python-version: '3.12'
+          version: '0.13.0'
+          python-version: ${{ matrix.python-version }}
       - run: uv sync --locked --group test
-      - run: uv run pytest tests -n 4
-      - run: uv run poe all
-      - run: uv build && uv run python scripts/check_distribution.py
+      - run: uv run --no-sync pytest tests -n 4
+      - name: Check formatting, lint, and types
+        if: matrix.python-version == '3.15'
+        run: |
+          uv run --no-sync ruff format --check src tests scripts
+          uv run --no-sync ruff check src tests scripts
+          uv run --no-sync ty check src
+      - name: Build and check distributions
+        run: |
+          uv build
+          uv run --no-project python scripts/check_distribution.py
+          uv run --no-project --isolated --with dist/*.whl phl --version
       - run: git diff --exit-code
   mcp-and-site:
     runs-on: ubuntu-latest

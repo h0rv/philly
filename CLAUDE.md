@@ -16,12 +16,14 @@ Use `uv` for everything. Tasks are defined as Poe tasks in `pyproject.toml`.
 
 ```bash
 uv run poe test                      # run all tests (pytest)
-uv run pytest tests/test_search.py   # single test file
-uv run pytest tests/test_search.py::TestName::test_case  # single test
+uv run --group test pytest tests/test_search.py         # single test file
+uv run --group test pytest tests/test_search.py::TestName::test_case  # single test
 uv run poe fmt                       # ruff format
 uv run poe lint                      # ruff check --fix
 uv run poe type-check                # ty check src
 uv run poe all                       # fmt + lint + type-check (NOT test)
+uv build                             # build the wheel and source archive
+uv run --no-project python scripts/check_distribution.py
 
 uv run phl datasets                  # exercise the CLI
 ```
@@ -72,6 +74,7 @@ When adding features that filter/limit/count/stream, branch on `BackendType` —
 `explorations/` holds standalone data-journalism projects (Python fetch scripts + static `index.html`); `explorations/IDEAS.md` is the running idea backlog and a useful map of dataset clusters and join keys. Publish metadata lives in `website/config/explorations.mjs`; `website/scripts/build-explorations.mjs` copies ready artifacts into `website/public/explorations/`. An exploration missing required generated assets stays "build-pending" rather than shipping a broken link. CI: `.github/workflows/pages.yaml` + `publish.yaml`.
 
 ## Conventions
-- Python ≥3.11; models are Pydantic (`philly/models/`). `Dataset.from_file` parses a YAML into a `Dataset`; `ResourceFormat` is a YAML-backed enum.
+- CI tests Python 3.11 through 3.15. The release build runs on Python 3.15 and produces one pure Python wheel for all supported versions.
+- Models are Pydantic (`philly/models/`). `Dataset.from_file` parses a YAML into a `Dataset`; `ResourceFormat` is a YAML-backed enum.
 - Async tests use `@pytest.mark.asyncio`.
 - `poe all` does not run tests — run `poe test` separately before claiming green.
