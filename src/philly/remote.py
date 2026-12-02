@@ -9,7 +9,7 @@ import json
 from typing import Any
 from urllib.parse import urlsplit
 
-import httpx
+import httpx2
 
 DEFAULT_ENDPOINT = "https://philly.horv.co/mcp"
 TOOLS = frozenset(
@@ -43,7 +43,7 @@ class RemotePhilly:
         self,
         endpoint: str = DEFAULT_ENDPOINT,
         *,
-        transport: httpx.AsyncBaseTransport | None = None,
+        transport: httpx2.AsyncBaseTransport | None = None,
     ):
         url = urlsplit(endpoint)
         if (
@@ -78,7 +78,7 @@ class RemotePhilly:
         if len(body) > 16_384:
             raise ValueError("MCP request exceeds 16 KiB.")
         async with asyncio.timeout(12):
-            async with httpx.AsyncClient(
+            async with httpx2.AsyncClient(
                 timeout=10, follow_redirects=False, transport=self._transport
             ) as client:
                 async with client.stream(

@@ -1,13 +1,13 @@
 from collections.abc import AsyncGenerator
 from typing import Any
 
-import httpx
+import httpx2
 
 
 class GitHub:
     @staticmethod
     async def _get_file_content(url: str) -> str:
-        async with httpx.AsyncClient() as client:
+        async with httpx2.AsyncClient() as client:
             response = await client.get(url)
             response.raise_for_status()
             return response.text
@@ -47,7 +47,7 @@ class GitHub:
             api_url += f"?ref={branch}"
 
         # Make API request
-        async with httpx.AsyncClient() as client:
+        async with httpx2.AsyncClient() as client:
             response = await client.get(api_url)
             response.raise_for_status()
 

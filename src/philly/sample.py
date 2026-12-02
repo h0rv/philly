@@ -8,7 +8,7 @@ format conversion.
 import csv
 from typing import Any
 
-import httpx
+import httpx2
 import pandas as pd
 
 from philly.urls import normalize_url
@@ -33,7 +33,7 @@ async def sample_csv(url: str, n: int) -> list[dict[str, str]]:
     if url.startswith("http://"):
         url = url.replace("http://", "https://")
 
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         async with client.stream(
             "GET",
             url,
@@ -125,7 +125,7 @@ async def sample_json(url: str, n: int) -> list[dict[str, Any]]:
     if url.startswith("http://"):
         url = url.replace("http://", "https://")
 
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         response = await client.get(url, follow_redirects=True, timeout=60)
         _ = response.raise_for_status()
 
@@ -164,7 +164,7 @@ async def sample_geojson(url: str, n: int) -> list[dict[str, Any]]:
     if url.startswith("http://"):
         url = url.replace("http://", "https://")
 
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         response = await client.get(url, follow_redirects=True, timeout=60)
         _ = response.raise_for_status()
 

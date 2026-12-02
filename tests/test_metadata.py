@@ -3,7 +3,7 @@
 from datetime import datetime
 from unittest.mock import MagicMock, patch
 
-import httpx
+import httpx2
 
 from philly.metadata import (
     get_dataset_info,
@@ -19,7 +19,7 @@ from philly.models.resource import Resource, ResourceFormat
 class TestGetRemoteSize:
     """Test get_remote_size function."""
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_successful_head_request_with_content_length(self, mock_client_class):
         """Test successful HEAD request with Content-Length header."""
         # Mock response with Content-Length
@@ -40,7 +40,7 @@ class TestGetRemoteSize:
         mock_client.head.assert_called_once_with(url)
         mock_response.headers.get.assert_called_once_with("Content-Length")
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_missing_content_length_returns_none(self, mock_client_class):
         """Test missing Content-Length header returns None."""
         # Mock response without Content-Length
@@ -56,11 +56,11 @@ class TestGetRemoteSize:
 
         assert size is None
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_network_error_returns_none(self, mock_client_class):
         """Test network error returns None."""
         mock_client = MagicMock()
-        mock_client.head.side_effect = httpx.RequestError("Network error")
+        mock_client.head.side_effect = httpx2.RequestError("Network error")
         mock_client_class.return_value.__enter__.return_value = mock_client
 
         url = "https://example.com/data.csv"
@@ -68,11 +68,11 @@ class TestGetRemoteSize:
 
         assert size is None
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_timeout_returns_none(self, mock_client_class):
         """Test timeout returns None."""
         mock_client = MagicMock()
-        mock_client.head.side_effect = httpx.TimeoutException("Timeout")
+        mock_client.head.side_effect = httpx2.TimeoutException("Timeout")
         mock_client_class.return_value.__enter__.return_value = mock_client
 
         url = "https://example.com/data.csv"
@@ -80,7 +80,7 @@ class TestGetRemoteSize:
 
         assert size is None
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_custom_timeout(self, mock_client_class):
         """Test custom timeout is passed to client."""
         mock_response = MagicMock()
@@ -96,7 +96,7 @@ class TestGetRemoteSize:
         assert size == 1.0
         mock_client_class.assert_called_once_with(follow_redirects=True, timeout=30.0)
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_large_file_size(self, mock_client_class):
         """Test handling of large file sizes."""
         mock_response = MagicMock()
@@ -113,7 +113,7 @@ class TestGetRemoteSize:
         # 1073741824 bytes = 1024 MB
         assert size == 1024.0
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_invalid_content_length_returns_none(self, mock_client_class):
         """Test invalid Content-Length value returns None."""
         mock_response = MagicMock()
@@ -132,7 +132,7 @@ class TestGetRemoteSize:
 class TestGetRemoteLastModified:
     """Test get_remote_last_modified function."""
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_successful_head_request_with_last_modified(self, mock_client_class):
         """Test successful HEAD request with Last-Modified header."""
         # Mock response with Last-Modified
@@ -155,7 +155,7 @@ class TestGetRemoteLastModified:
         mock_client.head.assert_called_once_with(url)
         mock_response.headers.get.assert_called_once_with("Last-Modified")
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_missing_last_modified_returns_none(self, mock_client_class):
         """Test missing Last-Modified header returns None."""
         mock_response = MagicMock()
@@ -170,7 +170,7 @@ class TestGetRemoteLastModified:
 
         assert last_modified is None
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_invalid_date_format_returns_none(self, mock_client_class):
         """Test invalid date format returns None."""
         mock_response = MagicMock()
@@ -185,11 +185,11 @@ class TestGetRemoteLastModified:
 
         assert last_modified is None
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_network_error_returns_none(self, mock_client_class):
         """Test network error returns None."""
         mock_client = MagicMock()
-        mock_client.head.side_effect = httpx.RequestError("Network error")
+        mock_client.head.side_effect = httpx2.RequestError("Network error")
         mock_client_class.return_value.__enter__.return_value = mock_client
 
         url = "https://example.com/data.csv"
@@ -197,11 +197,11 @@ class TestGetRemoteLastModified:
 
         assert last_modified is None
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_timeout_returns_none(self, mock_client_class):
         """Test timeout returns None."""
         mock_client = MagicMock()
-        mock_client.head.side_effect = httpx.TimeoutException("Timeout")
+        mock_client.head.side_effect = httpx2.TimeoutException("Timeout")
         mock_client_class.return_value.__enter__.return_value = mock_client
 
         url = "https://example.com/data.csv"
@@ -209,7 +209,7 @@ class TestGetRemoteLastModified:
 
         assert last_modified is None
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_custom_timeout(self, mock_client_class):
         """Test custom timeout is passed to client."""
         mock_response = MagicMock()
@@ -225,7 +225,7 @@ class TestGetRemoteLastModified:
         assert last_modified is not None
         mock_client_class.assert_called_once_with(follow_redirects=True, timeout=30.0)
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_various_date_formats(self, mock_client_class):
         """Test various valid HTTP date formats."""
         # HTTP date format examples
@@ -253,7 +253,7 @@ class TestGetRemoteLastModified:
 class TestIsUrlAvailable:
     """Test is_url_available function."""
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_200_response_returns_true(self, mock_client_class):
         """Test 200 response returns True."""
         mock_response = MagicMock()
@@ -270,7 +270,7 @@ class TestIsUrlAvailable:
         mock_client_class.assert_called_once_with(follow_redirects=True, timeout=10.0)
         mock_client.head.assert_called_once_with(url)
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_404_response_returns_false(self, mock_client_class):
         """Test 404 response returns False."""
         mock_response = MagicMock()
@@ -285,7 +285,7 @@ class TestIsUrlAvailable:
 
         assert available is False
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_500_response_returns_false(self, mock_client_class):
         """Test 500 response returns False."""
         mock_response = MagicMock()
@@ -300,11 +300,11 @@ class TestIsUrlAvailable:
 
         assert available is False
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_network_error_returns_false(self, mock_client_class):
         """Test network error returns False."""
         mock_client = MagicMock()
-        mock_client.head.side_effect = httpx.RequestError("Network error")
+        mock_client.head.side_effect = httpx2.RequestError("Network error")
         mock_client_class.return_value.__enter__.return_value = mock_client
 
         url = "https://example.com/data.csv"
@@ -312,11 +312,11 @@ class TestIsUrlAvailable:
 
         assert available is False
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_timeout_returns_false(self, mock_client_class):
         """Test timeout returns False."""
         mock_client = MagicMock()
-        mock_client.head.side_effect = httpx.TimeoutException("Timeout")
+        mock_client.head.side_effect = httpx2.TimeoutException("Timeout")
         mock_client_class.return_value.__enter__.return_value = mock_client
 
         url = "https://example.com/data.csv"
@@ -324,7 +324,7 @@ class TestIsUrlAvailable:
 
         assert available is False
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_custom_timeout(self, mock_client_class):
         """Test custom timeout is passed to client."""
         mock_response = MagicMock()
@@ -340,7 +340,7 @@ class TestIsUrlAvailable:
         assert available is True
         mock_client_class.assert_called_once_with(follow_redirects=True, timeout=30.0)
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_various_error_status_codes(self, mock_client_class):
         """Test various error status codes return False."""
         error_codes = [400, 401, 403, 404, 500, 502, 503]
@@ -358,7 +358,7 @@ class TestIsUrlAvailable:
 
             assert available is False, f"Status code {status_code} should return False"
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_redirect_followed(self, mock_client_class):
         """Test that redirects are followed (via client config)."""
         mock_response = MagicMock()
@@ -723,7 +723,7 @@ class TestGetResourceInfo:
 class TestIsUrlAvailableStatusCodes:
     """Additional tests for is_url_available status code handling."""
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_201_response_returns_false(self, mock_client_class):
         """Test 201 Created response returns False (only 200 is considered available)."""
         mock_response = MagicMock()
@@ -738,7 +738,7 @@ class TestIsUrlAvailableStatusCodes:
 
         assert available is False
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_204_response_returns_false(self, mock_client_class):
         """Test 204 No Content response returns False."""
         mock_response = MagicMock()
@@ -753,7 +753,7 @@ class TestIsUrlAvailableStatusCodes:
 
         assert available is False
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_301_after_redirect_resolution(self, mock_client_class):
         """Test that redirects are followed and final status determines availability."""
         # The client is configured with follow_redirects=True,
@@ -776,7 +776,7 @@ class TestIsUrlAvailableStatusCodes:
 class TestGetRemoteSizeEdgeCases:
     """Additional edge case tests for get_remote_size."""
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_zero_size_file(self, mock_client_class):
         """Test handling of zero-sized file."""
         mock_response = MagicMock()
@@ -791,7 +791,7 @@ class TestGetRemoteSizeEdgeCases:
 
         assert size == 0.0
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_negative_content_length_returns_none(self, mock_client_class):
         """Test negative Content-Length value is handled gracefully."""
         mock_response = MagicMock()
@@ -808,7 +808,7 @@ class TestGetRemoteSizeEdgeCases:
         # This tests actual behavior - negative bytes / MB calculation
         assert size == -100 / 1024 / 1024
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_small_file_size(self, mock_client_class):
         """Test handling of very small file sizes (< 1 byte in MB)."""
         mock_response = MagicMock()
@@ -830,7 +830,7 @@ class TestGetRemoteSizeEdgeCases:
 class TestGetRemoteLastModifiedEdgeCases:
     """Additional edge case tests for get_remote_last_modified."""
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_empty_date_string_returns_none(self, mock_client_class):
         """Test empty date string returns None."""
         mock_response = MagicMock()
@@ -845,7 +845,7 @@ class TestGetRemoteLastModifiedEdgeCases:
 
         assert last_modified is None
 
-    @patch("httpx.Client")
+    @patch("httpx2.Client")
     def test_partial_date_string_returns_none(self, mock_client_class):
         """Test partial/malformed date string returns None."""
         mock_response = MagicMock()

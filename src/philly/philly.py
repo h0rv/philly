@@ -10,7 +10,7 @@ from typing import Any, Literal, overload
 
 import pandas as pd
 
-import httpx
+import httpx2
 from tqdm import tqdm
 
 from philly.cache import CacheEntry, FileCache
@@ -374,7 +374,7 @@ class Philly:
             if progress is not None:
                 progress.update(1)
 
-        async with httpx.AsyncClient() as client:
+        async with httpx2.AsyncClient() as client:
             async with use_http_client(client):
                 async with asyncio.TaskGroup() as tg:
                     for index, resource in enumerate(resources):
@@ -433,7 +433,7 @@ class Philly:
         url = resource.url
         backend = detect_backend(url)
 
-        async with httpx.AsyncClient(timeout=120) as client:
+        async with httpx2.AsyncClient(timeout=120) as client:
             if backend == BackendType.CARTO:
                 # Use SQL COUNT - force JSON format for response
                 count_query = build_carto_query(
@@ -451,7 +451,7 @@ class Philly:
                 return 0
 
             elif backend == BackendType.ARCGIS:
-                resource_url = httpx.URL(url)
+                resource_url = httpx2.URL(url)
                 count_url = resource_url.copy_merge_params(
                     {
                         "f": "json",
@@ -515,7 +515,7 @@ class Philly:
 
             carto_url = build_carto_raw_query(url, sql)
 
-            async with httpx.AsyncClient(timeout=120) as client:
+            async with httpx2.AsyncClient(timeout=120) as client:
                 resp = await client.get(carto_url)
                 resp.raise_for_status()
                 data = resp.json()
@@ -571,7 +571,7 @@ class Philly:
             agg_url = agg_url.replace("format=csv", "format=json")
             agg_url = agg_url.replace("format=geojson", "format=json")
 
-            async with httpx.AsyncClient(timeout=120) as client:
+            async with httpx2.AsyncClient(timeout=120) as client:
                 resp = await client.get(agg_url)
                 resp.raise_for_status()
                 data = resp.json()
@@ -580,7 +580,7 @@ class Philly:
         elif backend == BackendType.ARCGIS:
             agg_url = build_arcgis_agg_query(url, by, metric, where)
 
-            async with httpx.AsyncClient(timeout=120) as client:
+            async with httpx2.AsyncClient(timeout=120) as client:
                 resp = await client.get(agg_url)
                 resp.raise_for_status()
                 data = resp.json()
@@ -653,7 +653,7 @@ class Philly:
             distinct_url = distinct_url.replace("format=csv", "format=json")
             distinct_url = distinct_url.replace("format=geojson", "format=json")
 
-            async with httpx.AsyncClient(timeout=120) as client:
+            async with httpx2.AsyncClient(timeout=120) as client:
                 resp = await client.get(distinct_url)
                 resp.raise_for_status()
                 data = resp.json()
@@ -662,7 +662,7 @@ class Philly:
         elif backend == BackendType.ARCGIS:
             distinct_url = build_arcgis_distinct_query(url, column=column, where=where)
 
-            async with httpx.AsyncClient(timeout=120) as client:
+            async with httpx2.AsyncClient(timeout=120) as client:
                 resp = await client.get(distinct_url)
                 resp.raise_for_status()
                 data = resp.json()

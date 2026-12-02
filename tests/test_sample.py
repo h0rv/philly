@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock, Mock, patch
 
 import pandas as pd
 import pytest
-from httpx import Response
+from httpx2 import Response
 
 from philly import sample
 
@@ -184,7 +184,7 @@ class TestSampleJson:
         """Test JSON response that is a plain array."""
         mock_data = [{"id": 1}, {"id": 2}, {"id": 3}]
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -202,7 +202,7 @@ class TestSampleJson:
         """Test JSON response with 'data' key containing array."""
         mock_data = {"data": [{"id": 1}, {"id": 2}, {"id": 3}], "meta": {}}
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -223,7 +223,7 @@ class TestSampleJson:
             "features": [{"type": "Feature", "id": 1}, {"type": "Feature", "id": 2}],
         }
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -241,7 +241,7 @@ class TestSampleJson:
         """Test JSON response with 'results' key containing array."""
         mock_data = {"results": [{"name": "A"}, {"name": "B"}], "count": 2}
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -259,7 +259,7 @@ class TestSampleJson:
         """Test JSON response with 'records' key containing array."""
         mock_data = {"records": [{"value": 1}, {"value": 2}, {"value": 3}]}
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -277,7 +277,7 @@ class TestSampleJson:
         """Test JSON response that is a single dict (not array)."""
         mock_data = {"status": "ok", "message": "success"}
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -296,7 +296,7 @@ class TestSampleJson:
         """Test JSON response that is an empty array."""
         mock_data = []
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -316,7 +316,7 @@ class TestSampleJson:
         with patch("philly.sample.normalize_url") as mock_normalize:
             mock_normalize.return_value = "https://normalized.com/data.json"
 
-            with patch("philly.sample.httpx.AsyncClient") as mock_client:
+            with patch("philly.sample.httpx2.AsyncClient") as mock_client:
                 mock_response = Mock(spec=Response)
                 mock_response.json.return_value = mock_data
                 mock_response.raise_for_status = Mock()
@@ -337,7 +337,7 @@ class TestSampleJson:
         with patch("philly.sample.normalize_url") as mock_normalize:
             mock_normalize.return_value = "http://example.com/data.json"
 
-            with patch("philly.sample.httpx.AsyncClient") as mock_client:
+            with patch("philly.sample.httpx2.AsyncClient") as mock_client:
                 mock_response = Mock(spec=Response)
                 mock_response.json.return_value = mock_data
                 mock_response.raise_for_status = Mock()
@@ -358,7 +358,7 @@ class TestSampleJson:
         # JSON can return primitives like strings, numbers, null
         mock_data = "just a string"
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -375,7 +375,7 @@ class TestSampleJson:
         """Test JSON response that is null returns empty list."""
         mock_data = None
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -392,7 +392,7 @@ class TestSampleJson:
         """Test JSON response that is a number returns empty list."""
         mock_data = 42
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -420,7 +420,7 @@ class TestSampleGeojson:
             ],
         }
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -439,7 +439,7 @@ class TestSampleGeojson:
         """Test GeoJSON with empty features array."""
         mock_data = {"type": "FeatureCollection", "features": []}
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -457,7 +457,7 @@ class TestSampleGeojson:
         features = [{"type": "Feature", "id": i} for i in range(10)]
         mock_data = {"type": "FeatureCollection", "features": features}
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -477,7 +477,7 @@ class TestSampleGeojson:
         """Test GeoJSON without 'features' key returns empty list."""
         mock_data = {"type": "FeatureCollection", "other": "data"}
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -494,7 +494,7 @@ class TestSampleGeojson:
         """Test GeoJSON where 'features' is not an array."""
         mock_data = {"type": "FeatureCollection", "features": "not an array"}
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock(spec=Response)
             mock_response.json.return_value = mock_data
             mock_response.raise_for_status = Mock()
@@ -514,7 +514,7 @@ class TestSampleGeojson:
         with patch("philly.sample.normalize_url") as mock_normalize:
             mock_normalize.return_value = "https://normalized.com/data.geojson"
 
-            with patch("philly.sample.httpx.AsyncClient") as mock_client:
+            with patch("philly.sample.httpx2.AsyncClient") as mock_client:
                 mock_response = Mock(spec=Response)
                 mock_response.json.return_value = mock_data
                 mock_response.raise_for_status = Mock()
@@ -534,7 +534,7 @@ class TestSampleGeojson:
         with patch("philly.sample.normalize_url") as mock_normalize:
             mock_normalize.return_value = "http://example.com/data.geojson"
 
-            with patch("philly.sample.httpx.AsyncClient") as mock_client:
+            with patch("philly.sample.httpx2.AsyncClient") as mock_client:
                 mock_response = Mock(spec=Response)
                 mock_response.json.return_value = mock_data
                 mock_response.raise_for_status = Mock()
@@ -558,7 +558,7 @@ class TestSampleCsv:
         """Test CSV row with fewer columns is padded with empty strings."""
         csv_content = b"name,age,city\nAlice,30\nBob,25,NYC\n"
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock()
             mock_response.raise_for_status = Mock()
 
@@ -587,7 +587,7 @@ class TestSampleCsv:
         """Test CSV row with more columns is truncated to header length."""
         csv_content = b"name,age\nAlice,30,extra_value,another\nBob,25\n"
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock()
             mock_response.raise_for_status = Mock()
 
@@ -617,7 +617,7 @@ class TestSampleCsv:
         # CSV without trailing newline - last row is in buffer
         csv_content = b"name,age\nAlice,30\nBob,25"
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock()
             mock_response.raise_for_status = Mock()
 
@@ -648,7 +648,7 @@ class TestSampleCsv:
         with patch("philly.sample.normalize_url") as mock_normalize:
             mock_normalize.return_value = "http://example.com/data.csv"
 
-            with patch("philly.sample.httpx.AsyncClient") as mock_client:
+            with patch("philly.sample.httpx2.AsyncClient") as mock_client:
                 mock_response = Mock()
                 mock_response.raise_for_status = Mock()
 
@@ -683,7 +683,7 @@ class TestSampleCsv:
         """Test basic CSV sampling with complete rows."""
         csv_content = b"name,age\nAlice,30\nBob,25\nCharlie,35\n"
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock()
             mock_response.raise_for_status = Mock()
 
@@ -711,7 +711,7 @@ class TestSampleCsv:
         """Test CSV with empty lines are skipped."""
         csv_content = b"name,age\n\nAlice,30\n\nBob,25\n"
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock()
             mock_response.raise_for_status = Mock()
 
@@ -740,7 +740,7 @@ class TestSampleCsv:
         chunk1 = b"name,age\nAl"
         chunk2 = b"ice,30\nBob,25\n"
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock()
             mock_response.raise_for_status = Mock()
 
@@ -769,7 +769,7 @@ class TestSampleCsv:
         """Test that CSV sampling stops after n rows."""
         csv_content = b"a,b\n1,2\n3,4\n5,6\n7,8\n9,10\n"
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock()
             mock_response.raise_for_status = Mock()
 
@@ -797,7 +797,7 @@ class TestSampleCsv:
         """Test CSV with quoted values containing commas."""
         csv_content = b'name,city\n"Smith, John","New York, NY"\nJane,LA\n'
 
-        with patch("philly.sample.httpx.AsyncClient") as mock_client:
+        with patch("philly.sample.httpx2.AsyncClient") as mock_client:
             mock_response = Mock()
             mock_response.raise_for_status = Mock()
 
@@ -828,7 +828,7 @@ class TestSampleCsv:
         with patch("philly.sample.normalize_url") as mock_normalize:
             mock_normalize.return_value = "https://normalized.com/data.csv"
 
-            with patch("philly.sample.httpx.AsyncClient") as mock_client:
+            with patch("philly.sample.httpx2.AsyncClient") as mock_client:
                 mock_response = Mock()
                 mock_response.raise_for_status = Mock()
 

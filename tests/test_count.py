@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-import httpx
+import httpx2
 import pytest
 
 from philly import Philly
@@ -41,16 +41,16 @@ async def test_arcgis_count_request(
     url = f"https://example.org/FeatureServer/0/query?outFields=*{query}"
     monkeypatch.setattr(resource, "url", url)
 
-    def handle(request: httpx.Request) -> httpx.Response:
+    def handle(request: httpx2.Request) -> httpx2.Response:
         params = request.url.params
         assert params.get_list("f") == ["json"]
         assert params.get_list("returnCountOnly") == ["true"]
         assert params.get_list("where") == [expected_where]
         assert params["outFields"] == "*"
-        return httpx.Response(200, json={"count": count})
+        return httpx2.Response(200, json={"count": count})
 
-    client = httpx.AsyncClient(transport=httpx.MockTransport(handle))
-    with patch("philly.philly.httpx.AsyncClient", return_value=client):
+    client = httpx2.AsyncClient(transport=httpx2.MockTransport(handle))
+    with patch("philly.philly.httpx2.AsyncClient", return_value=client):
         assert await sdk.count(DATASET, RESOURCE, where=where) == count
 
 
@@ -66,10 +66,10 @@ async def test_arcgis_count_request(
 async def test_arcgis_count_rejects_invalid_response(
     sdk: Philly, payload: dict[str, object], message: str
 ) -> None:
-    transport = httpx.MockTransport(lambda _: httpx.Response(200, json=payload))
+    transport = httpx2.MockTransport(lambda _: httpx2.Response(200, json=payload))
     with patch(
-        "philly.philly.httpx.AsyncClient",
-        return_value=httpx.AsyncClient(transport=transport),
+        "philly.philly.httpx2.AsyncClient",
+        return_value=httpx2.AsyncClient(transport=transport),
     ):
         with pytest.raises(ValueError, match=message):
             await sdk.count(DATASET, RESOURCE)

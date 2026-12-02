@@ -11,7 +11,7 @@ from collections.abc import AsyncIterator
 from io import StringIO
 from typing import Any
 
-import httpx
+import httpx2
 
 from philly.filtering import build_arcgis_query, build_carto_query
 
@@ -41,7 +41,7 @@ async def stream_csv(
         ...     for row in chunk:
         ...         print(row["column_name"])
     """
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         buffer = []
         bytes_downloaded = 0
         headers = None
@@ -123,7 +123,7 @@ async def stream_json_array(
         use paginated API endpoints with paginated_carto_stream or
         paginated_arcgis_stream instead.
     """
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         response = await client.get(url)
         response.raise_for_status()
 
@@ -209,7 +209,7 @@ async def paginated_carto_stream(
     offset = 0
     total_rows = 0
 
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         while True:
             # Build query URL with pagination
             query_url = build_carto_query(
@@ -314,7 +314,7 @@ async def paginated_arcgis_stream(
     offset = 0
     total_features = 0
 
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         while True:
             # Build query URL with pagination
             query_url = build_arcgis_query(

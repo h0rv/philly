@@ -150,6 +150,8 @@ model call. See [MCP workflow evidence and limits](mcp/EFFECTIVENESS.md).
 
 `RemotePhilly` uses the same bounded catalog-ID operations as MCP clients. It keeps the complete provenance, filters, completeness reasons and next offset instead of returning rows alone. Existing local `Philly` loaders are unchanged. New adapters become available only after the target server runs that version; an undeployed branch does not change the public endpoint.
 
+If you pass a custom `transport` to `RemotePhilly`, use an `httpx2.AsyncBaseTransport` or `httpx2.MockTransport` instead of the equivalent `httpx` type.
+
 ```python
 import asyncio
 from philly import RemotePhilly

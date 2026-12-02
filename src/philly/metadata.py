@@ -4,7 +4,7 @@ from datetime import datetime
 from email.utils import parsedate_to_datetime
 from typing import Any
 
-import httpx
+import httpx2
 
 from philly.models.dataset import Dataset
 from philly.models.resource import Resource
@@ -21,7 +21,7 @@ def get_remote_size(url: str, timeout: float = 10.0) -> float | None:
         Size in MB, or None if unable to determine
     """
     try:
-        with httpx.Client(follow_redirects=True, timeout=timeout) as client:
+        with httpx2.Client(follow_redirects=True, timeout=timeout) as client:
             response = client.head(url)
             content_length: str | None = response.headers.get("Content-Length")
             if content_length is not None:
@@ -43,7 +43,7 @@ def get_remote_last_modified(url: str, timeout: float = 10.0) -> datetime | None
         Last modified datetime, or None if unable to determine
     """
     try:
-        with httpx.Client(follow_redirects=True, timeout=timeout) as client:
+        with httpx2.Client(follow_redirects=True, timeout=timeout) as client:
             response = client.head(url)
             last_modified: str | None = response.headers.get("Last-Modified")
             if last_modified is not None:
@@ -64,7 +64,7 @@ def is_url_available(url: str, timeout: float = 10.0) -> bool:
         True if URL returns 200, False otherwise
     """
     try:
-        with httpx.Client(follow_redirects=True, timeout=timeout) as client:
+        with httpx2.Client(follow_redirects=True, timeout=timeout) as client:
             response = client.head(url)
             return response.status_code == 200
     except Exception:

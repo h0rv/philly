@@ -13,7 +13,7 @@ from typing import Any, Awaitable, Callable
 
 import geojson
 import geopandas as gpd
-import httpx
+import httpx2
 import pandas as pd
 from google.transit import gtfs_realtime_pb2 as gtfs_rt
 
@@ -22,13 +22,13 @@ from philly.services import GitHub
 from philly.urls import normalize_url
 
 
-_http_client: ContextVar[httpx.AsyncClient | None] = ContextVar(
+_http_client: ContextVar[httpx2.AsyncClient | None] = ContextVar(
     "philly_http_client", default=None
 )
 
 
 @asynccontextmanager
-async def use_http_client(client: httpx.AsyncClient):
+async def use_http_client(client: httpx2.AsyncClient):
     token = _http_client.set(client)
     try:
         yield
@@ -51,7 +51,7 @@ async def _get_content(url: str | None) -> bytes:
     client = _http_client.get()
     if client is None:
         async with (
-            httpx.AsyncClient() as client,
+            httpx2.AsyncClient() as client,
             client.stream(
                 "GET",
                 url,
@@ -365,7 +365,7 @@ async def load(
         data = await loader(resource)
     except (Exception, NotADirectoryError) as e:
         if ignore_errors:
-            if isinstance(e, (httpx.HTTPStatusError, httpx.RequestError)):
+            if isinstance(e, (httpx2.HTTPStatusError, httpx2.RequestError)):
                 logging.warning(
                     f"Error loading resource {resource.name}: {e}. Skipping..."
                 )

@@ -2,7 +2,7 @@
 
 import json
 
-import httpx
+import httpx2
 import pytest
 
 from philly import RemotePhilly, RemoteToolError
@@ -36,9 +36,9 @@ async def test_remote_query_preserves_typed_scope_and_sends_no_sql_or_credential
     def handle(request):
         seen.append(json.loads(request.content))
         assert "authorization" not in request.headers
-        return httpx.Response(200, json=rpc(result))
+        return httpx2.Response(200, json=rpc(result))
 
-    client = RemotePhilly(transport=httpx.MockTransport(handle))
+    client = RemotePhilly(transport=httpx2.MockTransport(handle))
     actual = await client.query(
         result["datasetId"], columns=["height_meters", "datum"], limit=1
     )
@@ -63,8 +63,8 @@ async def test_remote_query_preserves_typed_scope_and_sends_no_sql_or_credential
 @pytest.mark.asyncio
 async def test_remote_errors_keep_codes_without_silent_fallback():
     client = RemotePhilly(
-        transport=httpx.MockTransport(
-            lambda _: httpx.Response(
+        transport=httpx2.MockTransport(
+            lambda _: httpx2.Response(
                 200,
                 json=rpc(
                     {
@@ -86,18 +86,18 @@ async def test_remote_errors_keep_codes_without_silent_fallback():
 @pytest.mark.asyncio
 async def test_remote_rejects_redirects_malformed_oversize_and_non_json():
     for response in [
-        httpx.Response(302, headers={"location": "http://localhost/secret"}),
-        httpx.Response(200, json={"jsonrpc": "2.0", "id": 999, "result": {}}),
-        httpx.Response(200, json={"jsonrpc": "2.0", "id": 1, "error": {}}),
-        httpx.Response(200, text="private upstream text"),
-        httpx.Response(200, text="{", headers={"content-type": "application/json"}),
-        httpx.Response(
+        httpx2.Response(302, headers={"location": "http://localhost/secret"}),
+        httpx2.Response(200, json={"jsonrpc": "2.0", "id": 999, "result": {}}),
+        httpx2.Response(200, json={"jsonrpc": "2.0", "id": 1, "error": {}}),
+        httpx2.Response(200, text="private upstream text"),
+        httpx2.Response(200, text="{", headers={"content-type": "application/json"}),
+        httpx2.Response(
             200,
             text="x" * 196_609,
             headers={"content-type": "application/json", "content-length": "1"},
         ),
     ]:
-        client = RemotePhilly(transport=httpx.MockTransport(lambda _, r=response: r))
+        client = RemotePhilly(transport=httpx2.MockTransport(lambda _, r=response: r))
         with pytest.raises(RemoteToolError):
             await client.search()
 
@@ -111,9 +111,9 @@ async def test_remote_bounds_requests_and_allows_text_only_json_fallback():
         calls.append(request)
         body = rpc(value)
         del body["result"]["structuredContent"]
-        return httpx.Response(200, json=body)
+        return httpx2.Response(200, json=body)
 
-    client = RemotePhilly(transport=httpx.MockTransport(handle))
+    client = RemotePhilly(transport=httpx2.MockTransport(handle))
     with pytest.raises(ValueError, match="16 KiB"):
         await client.search("x" * 17_000)
     with pytest.raises(ValueError, match="Unsupported"):
@@ -153,13 +153,13 @@ async def test_remote_bounded_legacy_sse_and_wrappers():
     def handle(request):
         calls.append(json.loads(request.content)["params"])
         data = json.dumps(rpc({"sourceId": "noaa", "rows": []}))
-        return httpx.Response(
+        return httpx2.Response(
             200,
             text=f"event: message\r\ndata: {data}\r\n\r\n",
             headers={"content-type": "text/event-stream"},
         )
 
-    client = RemotePhilly(transport=httpx.MockTransport(handle))
+    client = RemotePhilly(transport=httpx2.MockTransport(handle))
     for value in [
         await client.describe("noaa:philadelphia_tides_today"),
         await client.schema("noaa:philadelphia_tides_today", "0000000000000004"),
@@ -169,8 +169,8 @@ async def test_remote_bounded_legacy_sse_and_wrappers():
     assert calls[1]["arguments"]["resourceId"] == "0000000000000004"
     for body in ["data: {}\n\ndata: {}\n\n", "event: message\n\n"]:
         bad = RemotePhilly(
-            transport=httpx.MockTransport(
-                lambda _, text=body: httpx.Response(
+            transport=httpx2.MockTransport(
+                lambda _, text=body: httpx2.Response(
                     200, text=text, headers={"content-type": "text/event-stream"}
                 )
             )
