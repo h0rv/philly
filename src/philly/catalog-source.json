@@ -1,21 +1,5 @@
 {
-  "issues": [
-    {
-      "error": "1 validation error for Dataset\ntitle\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.11/v/string_type",
-      "path": "creal-program.md"
-    },
-    {
-      "error": "1 validation error for Dataset\nresources.50.format\n  Input should be 'api', 'app', 'application', 'csv', 'ecw', 'gdb', 'geojson', 'geopackage', 'geoparquet', 'geoservice', 'gtfs', 'gtfs_rt', 'html', 'img', 'jpeg', 'json', 'kml', 'kmz', 'las', 'pdf', 'png', 'png_24', 'rss', 'shp', 'txt', 'tif', 'tiff', 'xlsx', 'xml', 'xslx' or 'zip' [type=enum, input_value='HT ML', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/enum",
-      "path": "large-building-energy-benchmarking-data.md"
-    },
-    {
-      "error": "Duplicate dataset ID: Philadelphia_Basemaps.yaml",
-      "paths": [
-        "hex-grids.md",
-        "philadelphia-basemaps.md"
-      ]
-    }
-  ],
+  "issues": [],
   "records": {
     "2009-2012_Police_Advisory_Commission_Complaints.yaml": {
       "path": "_datasets/2009-2012-police-advisory-commission-complaints.md",
@@ -164,6 +148,10 @@
     "COVID_Tests_and_Cases.yaml": {
       "path": "_datasets/covid-tests-and-cases.md",
       "sha256": "279d5cfe877f9166e46ce1a1b95f2a1f15601ac27943b512887c34ccfb22a165"
+    },
+    "CREAL_Program.yaml": {
+      "path": "_datasets/creal-program.md",
+      "sha256": "b82c673870708bce750c27f9d2df684f5339cdc2f4c5853202f79341f402f017"
     },
     "Campaign_Finance_Reports.yaml": {
       "path": "_datasets/campaign-finance-reports.md",
@@ -605,10 +593,6 @@
       "path": "_datasets/foobooz-reviews.md",
       "sha256": "2edfde8ff93279b4b708ab6787c88d893659848684518d342398da22ce7062b4"
     },
-    "Free_Food___Meal_Sites.yaml": {
-      "path": "_datasets/free-meals.md",
-      "sha256": "183ee7d212c2778e84173df6bebc078b81c218daa84ae8d2a459d5242302c489"
-    },
     "Free_Library_of_Philadelphia_RSS_Feeds.yaml": {
       "path": "_datasets/free-library-of-philadelphia-rss-feeds.md",
       "sha256": "3fd5f7ff0ae86fbc7920afe6c2bd8b53889f6328f584b2f865cf0fb4b920cd2c"
@@ -640,6 +624,10 @@
     "Green_Stormwater_Infrastructure__GSI__Planning_Parcels.yaml": {
       "path": "_datasets/pwd-green-stormwater-infrastructure-gsi-planning-parcels.md",
       "sha256": "cd7d61ec15447445b3ea57759eb27a858c662960076b1274e6747d74fd569805"
+    },
+    "H3_Hex_Grids.yaml": {
+      "path": "_datasets/hex-grids.md",
+      "sha256": "f7afa3ac894527a06724834c3185a05ce09645572beffa7d2c6c16a4560f459a"
     },
     "HIV_Testing_Sites.yaml": {
       "path": "_datasets/hiv-testing-sites.md",
@@ -729,6 +717,10 @@
       "path": "_datasets/inventory-of-historic-religious-properties.md",
       "sha256": "816f185829fe798803669bc1aaa612c1491e545b09795fefc7bf3de28ab1eb71"
     },
+    "Kensington_Commerce_Grants_by_Hex_Bin.yaml": {
+      "path": "_datasets/kensington-commerce-grants-by-hex.md",
+      "sha256": "cc2a2330beaf4cc230a7204906cb6a6d1b851efbc50fffbbc15938dff03b3a50"
+    },
     "LandCare_Program.yaml": {
       "path": "_datasets/landcare-program.md",
       "sha256": "3ae6419cfa4674b13d4944868bcf9f59e627b84e86da003e506874ce3e41b07b"
@@ -740,6 +732,10 @@
     "Language_Services_Usage.yaml": {
       "path": "_datasets/language-services-usage.md",
       "sha256": "42d1305148cab0c0f7bba70738b16dd9beeb960f710e9dbaefb3020ab1347b51"
+    },
+    "Large_Building_Energy_Benchmarking_Data.yaml": {
+      "path": "_datasets/large-building-energy-benchmarking-data.md",
+      "sha256": "271d93529f29c7b73a817cf6f649952b8a42e05b39d4d2a1cb38d69210c9f73a"
     },
     "Lead_Paint_Certifications.yaml": {
       "path": "_datasets/lead-paint-certs.md",
@@ -835,7 +831,7 @@
     },
     "Litter_Index.yaml": {
       "path": "_datasets/litter-index.md",
-      "sha256": "bad428f2c9c5996bac2fc00ca4f267710d8cdbc1b7403a5b97fc9cd4cf54d597"
+      "sha256": "5c8278488828dd1278d3028856b07a1408b6ed86f38c34d2ecfb2eb79c251d97"
     },
     "Major_Watersheds_-_Philadelphia.yaml": {
       "path": "_datasets/pwd-major-watersheds-philadelphia.md",
@@ -1065,10 +1061,6 @@
       "path": "_datasets/ppr-boat-launches.md",
       "sha256": "cb6c49b5014647c3b0d434d3d9d9c8222c38105c4a2241eacd6e15e3e440e9fe"
     },
-    "PPR_Building_Structures.yaml": {
-      "path": "_datasets/ppr-building-structures.md",
-      "sha256": "e95afea8e64acba79b358febccdd0b177a3f1e8dfe7f0a225a01adc9d2693bb5"
-    },
     "PPR_Friends_Group.yaml": {
       "path": "_datasets/ppr-friends-group.md",
       "sha256": "27116214a87ba00da9806073064290af5644d287c3e31aa7a16e0255488944b8"
@@ -1104,6 +1096,10 @@
     "PPR_Spraygrounds.yaml": {
       "path": "_datasets/ppr-spraygrounds.md",
       "sha256": "e6802429d530940da7018ac6e12129e98f79d5e351e37583ae0f1b3d3db47946"
+    },
+    "PPR_Street_Tree_District_Boundaries.yaml": {
+      "path": "_datasets/ppr-street-tree-districts.md",
+      "sha256": "e7fa7abe5fbe162e92477173656b01f20d9f447d0eee6ace75893c05c18326a7"
     },
     "PPR_Swimming_Pools.yaml": {
       "path": "_datasets/ppr-swimming-pools.md",
@@ -1161,6 +1157,10 @@
       "path": "_datasets/parks-and-recreation-out-of-school-time-programs.md",
       "sha256": "bc296fd0c08a76b395d6132d5d9e2f971a6e83f67830f33255e4e7915e629adc"
     },
+    "Parks_and_Recreation_Park_Tree_District_Boundaries.yaml": {
+      "path": "_datasets/ppr-tree-districts.md",
+      "sha256": "70116a8fac81b936aec9197684c5e9d99c61dc552488cab76a9d9822b3660e61"
+    },
     "Parks_and_Recreation__PPR__Operations_District_Boundaries.yaml": {
       "path": "_datasets/ppr-ops-districts.md",
       "sha256": "ae1e75b5b7162500dbfd255a6b75b182ce4c9cac4152f9417887d4df417d2458"
@@ -1209,6 +1209,10 @@
       "path": "_datasets/philadelphia-architects-and-buildings-project.md",
       "sha256": "f9263d0af1efe45c3d3ecc00cd442678024aeae87b70c496ebf0f433d4b3afa0"
     },
+    "Philadelphia_Basemaps.yaml": {
+      "path": "_datasets/philadelphia-basemaps.md",
+      "sha256": "6a4b494f14ce75820dceb69b98e7fe43cba6008a2aeba7bb740182ae5824d712"
+    },
     "Philadelphia_Beverage_Tax_Registered_Distributors_and_Dealers.yaml": {
       "path": "_datasets/philadelphia-beverage-tax-registered-distributors-and-dealers.md",
       "sha256": "66fd42479379383fabb44a2687bd36ebb0241aeceeda19cf7752021393422ca1"
@@ -1246,8 +1250,8 @@
       "sha256": "545020f0481f2dfec129250f2c26f987d96558fb308dd684b451cc0ac777e0e1"
     },
     "Philadelphia_Free_Food_and_Meal_Sites.yaml": {
-      "path": "_datasets/free-food-sites.md",
-      "sha256": "21dd0fbdfbc5b52ba9c998455abd3f67e68f3146fecd9769bbeec5eada679ee4"
+      "path": "_datasets/free-food-and-meal-sites.md",
+      "sha256": "d8452a0db6ac2cd4fc3ea08db648932c16fe1bbb4de062b32ab7ff394cfdc87a"
     },
     "Philadelphia_Gun_Violence_Dashboard.yaml": {
       "path": "_datasets/nhand-philadelphia-gun-violence-dashboard.md",
@@ -1299,7 +1303,7 @@
     },
     "Philadelphia_Tree_Inventory.yaml": {
       "path": "_datasets/philadelphia-tree-inventory.md",
-      "sha256": "af7f098030719e281b58fe39292df6c385467137f699b364e66108f94631033f"
+      "sha256": "514131f9b865045ed3acaf7ef9f6a7f81bc45bc7dd2912ff26c84c508e1fcc33"
     },
     "Philadelphia_Universities_and_Colleges.yaml": {
       "path": "_datasets/philadelphia-universities-and-colleges.md",
@@ -1906,13 +1910,13 @@
     "District_Employees_and_Finance.yaml",
     "Drink_Philly_Happy_Hour___Specials.yaml",
     "Farmers_Markets_Locations.yaml",
-    "Large_Building_Energy_Benchmarking_Data.yaml",
+    "Free_Food___Meal_Sites.yaml",
     "Online_Citizen_s_Guide.yaml",
     "PA_Transporation_Improvement_Projects.yaml",
+    "PPR_Building_Structures.yaml",
     "PPR_Permittable_Space.yaml",
     "PSSA___Keystone_Performance.yaml",
     "Philadelphia_Artist_Census_2018.yaml",
-    "Philadelphia_Basemaps.yaml",
     "Philadelphia_Public_Art_API.yaml",
     "Playstreets_Locations.yaml",
     "SEPTA_Metro_Real-time_Trips.yaml",
@@ -1922,5 +1926,5 @@
     "Vending_Prohibited_Areas.yaml",
     "WeWorkInPhilly.yaml"
   ],
-  "revision": "72c443beb6d83d7f9d3cd8b9d4cd0a1d59f33d12"
+  "revision": "0c52fa4f1a65e697147bbc5fe18c637455aa9e32"
 }

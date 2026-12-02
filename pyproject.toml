@@ -16,7 +16,6 @@ classifiers = [
 dependencies = [
     "fire>=0.7.1",
     "geojson>=3.2.0",
-    "geoparquet>=0.0.3",
     "gtfs-realtime-bindings>=1.0.0",
     "geopandas>=1.1.0",
     "httpx>=0.28.1",
@@ -31,8 +30,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "ruff>0",
-    "ty>0",
+    "ruff>=0.17.6",
+    "ty>=1.0.0",
     "poethepoet>=0.37.0",
     "scipy>=1.16.3",
 ]
@@ -104,6 +103,12 @@ help = "Preview the built Astro website"
 [tool.poe.tasks.eval-ui]
 cmd = "python -m http.server 8800 --directory explorations"
 help = "Serve explorations UI at http://localhost:8800"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
 
 [tool.pyright]
 include = ["src"]

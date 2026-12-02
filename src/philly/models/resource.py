@@ -47,9 +47,9 @@ class Resource(BaseModel):
     format: ResourceFormat
     url: str | None = None
 
-    @classmethod
     @field_validator("format", mode="before")
-    def lowercase_format(cls, value: Any) -> Any:
+    @classmethod
+    def lowercase_format(cls, value: object) -> ResourceFormat:
         if not isinstance(value, str):
             raise ValueError("format must be a string")
 

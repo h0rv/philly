@@ -57,11 +57,13 @@ def test_invalid_and_colliding_records_never_overwrite(tmp_path, monkeypatch):
     monkeypatch.setitem(
         globals_,
         "git",
-        lambda _, *args: "https://github.com/opendataphilly/opendataphilly-jkan.git"
-        if args[0] == "remote"
-        else "abc"
-        if args[0] == "rev-parse"
-        else "",
+        lambda _, *args: (
+            "https://github.com/opendataphilly/opendataphilly-jkan.git"
+            if args[0] == "remote"
+            else "abc"
+            if args[0] == "rev-parse"
+            else ""
+        ),
     )
     manifest = tmp_path / "source.json"
     with pytest.raises(ValueError, match="No files written"):
@@ -73,6 +75,39 @@ def test_invalid_and_colliding_records_never_overwrite(tmp_path, monkeypatch):
     assert old.read_text() == "title: Collision\nnotes: retained\n"
     assert json.loads(manifest.read_text())["revision"] == "abc"
     assert (destination / "Valid.yaml").exists()
+
+
+def test_known_upstream_errors_are_repaired_before_validation(tmp_path, monkeypatch):
+    monkeypatch.setitem(prepare_refresh.__globals__, "REPO", module["DEFAULT_REPO"])
+    record(tmp_path, "creal-program.md", None)
+    record(tmp_path, "hex-grids.md", "Philadelphia Basemaps", notes="The H3 grid")
+    record(tmp_path, "philadelphia-basemaps.md", "Philadelphia Basemaps")
+    record(
+        tmp_path,
+        "large-building-energy-benchmarking-data.md",
+        "Building Energy",
+        resources=[{"name": "Metadata", "format": "HT ML"}],
+    )
+
+    writes, report = prepare_refresh(tmp_path, tmp_path, "abc")
+    assert report["issues"] == []
+    assert set(writes) == {
+        "CREAL_Program.yaml",
+        "H3_Hex_Grids.yaml",
+        "Philadelphia_Basemaps.yaml",
+        "Building_Energy.yaml",
+    }
+    assert yaml.safe_load(writes["H3_Hex_Grids.yaml"])["notes"] == "The H3 grid"
+    assert (
+        yaml.safe_load(writes["Building_Energy.yaml"])["resources"][0]["format"]
+        == "html"
+    )
+
+    record(tmp_path, "hex-grids.md", "Upstream Fixed Title")
+    writes, report = prepare_refresh(tmp_path, tmp_path, "def")
+    assert report["issues"] == []
+    assert "Upstream_Fixed_Title.yaml" in writes
+    assert "H3_Hex_Grids.yaml" not in writes
 
 
 def test_empty_source_fails_without_writes(tmp_path):
@@ -104,6 +139,38 @@ def test_resource_rename_preserves_public_id_across_refreshes(tmp_path):
         writes, _ = prepare_refresh(source, destination, "abc")
         assert yaml.safe_load(writes["Example.yaml"])["resources"][0]["id"] == expected
         (destination / "Example.yaml").write_text(writes["Example.yaml"])
+
+
+@pytest.mark.parametrize("old_url_still_used", [None, "rename", "shared"])
+def test_resource_url_update_preserves_explicit_id_if_unambiguous(
+    tmp_path, old_url_still_used
+):
+    old = {
+        "name": "CSV",
+        "format": "csv",
+        "url": "https://example.org/old",
+        "id": "0123456789abcdef",
+    }
+    other = {**old, "name": "Other CSV", "id": "fedcba9876543210"}
+    previous = [old, other] if old_url_still_used == "shared" else [old]
+    (tmp_path / "Example.yaml").write_text(
+        yaml.safe_dump({"title": "Example", "resources": previous})
+    )
+    resources = [{"name": "CSV", "format": "csv", "url": "https://example.org/new"}]
+    if old_url_still_used:
+        resources.append({"name": other["name"], "format": "csv", "url": old["url"]})
+    record(tmp_path, "example.md", resources=resources)
+
+    writes, report = prepare_refresh(tmp_path, tmp_path, "abc")
+    assert report["issues"] == []
+    updated = yaml.safe_load(writes["Example.yaml"])["resources"]
+    assert updated[0]["url"] == "https://example.org/new"
+    expected = {
+        None: [old["id"]],
+        "rename": [None, old["id"]],
+        "shared": [old["id"], other["id"]],
+    }
+    assert [row.get("id") for row in updated] == expected[old_url_still_used]
 
 
 def test_ambiguous_resource_rename_is_reported_and_retained(tmp_path):

@@ -280,9 +280,11 @@ def calculate_block_grades(
     # Round to 1 decimal BEFORE grading to ensure display matches grade
     valid_response = grades["median_response_hours"].dropna()
     grades["responsiveness_score"] = grades["median_response_hours"].apply(
-        lambda x: round(100 - percentileofscore(valid_response, x, kind="rank"), 1)
-        if pd.notna(x)
-        else None
+        lambda x: (
+            round(100 - percentileofscore(valid_response, x, kind="rank"), 1)
+            if pd.notna(x)
+            else None
+        )
     )
     grades["responsiveness_grade"] = grades["responsiveness_score"].apply(
         lambda x: score_to_grade(x) if pd.notna(x) else "N/A"
@@ -304,9 +306,11 @@ def calculate_block_grades(
     valid_litter = grades["litter_score"].dropna()
     if len(valid_litter) > 0:
         grades["cleanliness_score"] = grades["litter_score"].apply(
-            lambda x: round(100 - percentileofscore(valid_litter, x, kind="rank"), 1)
-            if pd.notna(x)
-            else None
+            lambda x: (
+                round(100 - percentileofscore(valid_litter, x, kind="rank"), 1)
+                if pd.notna(x)
+                else None
+            )
         )
     else:
         grades["cleanliness_score"] = None

@@ -14,7 +14,12 @@ import yaml
 
 from philly.models import Dataset
 
-REPO = os.environ.get("REPO", "opendataphilly/opendataphilly-jkan")
+DEFAULT_REPO = "opendataphilly/opendataphilly-jkan"
+REPO = os.environ.get("REPO", DEFAULT_REPO)
+TITLE_CORRECTIONS = {
+    "creal-program.md": (r"^title:[ \t]*(?:null[ \t]*)?$", "CREAL Program"),
+    "hex-grids.md": (r"^title: Philadelphia Basemaps[ \t]*$", "H3 Hex Grids"),
+}
 BRANCH = os.environ.get("BRANCH", "main")
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,6 +44,11 @@ def prepare_refresh(
         try:
             parts = re.split(r"(?m)^---\s*$", text, maxsplit=2)
             frontmatter = parts[1] if len(parts) > 1 and not parts[0].strip() else text
+            if REPO == DEFAULT_REPO and path.name in TITLE_CORRECTIONS:
+                pattern, title = TITLE_CORRECTIONS[path.name]
+                frontmatter = re.sub(
+                    pattern, f"title: {title}", frontmatter, flags=re.M
+                )
             dataset = Dataset.from_yaml(frontmatter.replace("hhttps://", "https://"))
             name = re.sub(r"[^\w\-]", "_", dataset.title) + ".yaml"
             if not dataset.title.strip():
@@ -65,7 +75,8 @@ def prepare_refresh(
         ambiguous = False
         if existing.exists():
             old_resources = yaml.safe_load(existing.read_text()).get("resources") or []
-            for resource in data.get("resources") or []:
+            resources = data.get("resources") or []
+            for resource in resources:
                 matches = [
                     old
                     for old in old_resources
@@ -85,6 +96,36 @@ def prepare_refresh(
                     )
                     ambiguous = True
                     break
+                if not matches:
+                    same_name = [
+                        old
+                        for old in old_resources
+                        if old.get("name") == resource.get("name")
+                        and old.get("format") == resource.get("format")
+                    ]
+                    if len(same_name) == 1 and same_name[0].get("id"):
+                        old = same_name[0]
+                        old_url_unique = (
+                            sum(
+                                entry.get("url") == old.get("url")
+                                and entry.get("format") == old.get("format")
+                                for entry in old_resources
+                            )
+                            == 1
+                        )
+                        if not any(
+                            other is not resource
+                            and other.get("format") == resource.get("format")
+                            and (
+                                other.get("name") == resource.get("name")
+                                or (
+                                    old_url_unique
+                                    and other.get("url") == old.get("url")
+                                )
+                            )
+                            for other in resources
+                        ):
+                            matches = same_name
                 if len(matches) == 1:
                     old = matches[0]
                     if old.get("id") or old.get("name") != resource.get("name"):

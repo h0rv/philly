@@ -54,7 +54,8 @@ class TestGetFilterSchema:
         assert "a" in schema
         assert "b" in schema
         assert schema["a"]["type"] == "int64"
-        assert schema["b"]["type"] == "object"
+        assert schema["b"]["type"] in {"object", "str"}
+        assert "b = 'x'" in get_filter_examples(schema)
 
     def test_empty_sample(self):
         """Test with empty sample returns empty schema."""

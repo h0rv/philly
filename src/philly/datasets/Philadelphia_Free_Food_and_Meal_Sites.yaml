@@ -4,7 +4,7 @@ category:
 created: null
 license: City of Philadelphia License
 maintainer: null
-maintainer_email: null
+maintainer_email: laura.crandall@phila.gov
 maintainer_link: null
 maintainer_phone: null
 notes: The City of Philadelphia Office of Children and Families (OCF) partners with
@@ -32,7 +32,7 @@ resources:
   url: https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/free_meal_sites/FeatureServer/0/query?outFields=*&where=1%3D1
 - format: html
   name: Food and Meal Sites (Metadata)
-  url: https://metadata.phila.gov/index.html#home/datasetdetails/67228437020f2e02bd334618/representationdetails/67228438020f2e02bd334692/?view_287_per_page=100&view_287_page=1
+  url: https://metadata.phila.gov/index.html#home/datasetdetails/67228437020f2e02bd334618/representationdetails/67228438020f2e02bd334692/
 source: ''
 time_period: null
 title: Philadelphia Free Food and Meal Sites

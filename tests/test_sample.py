@@ -72,8 +72,8 @@ class TestInferSchemaFromSample:
 
         assert "name" in schema
         assert "city" in schema
-        assert "object" in schema["name"]
-        assert "object" in schema["city"]
+        assert schema["name"] in {"object", "str"}
+        assert schema["city"] in {"object", "str"}
 
     def test_mixed_types(self):
         """Test inference with mixed types."""
@@ -85,7 +85,7 @@ class TestInferSchemaFromSample:
 
         assert len(schema) == 4
         assert "int" in schema["id"]
-        assert "object" in schema["name"]
+        assert schema["name"] in {"object", "str"}
         assert "float" in schema["score"]
         assert "bool" in schema["active"]
 
@@ -112,7 +112,7 @@ class TestInferSchemaFromSample:
 
         assert len(schema) == 2
         assert "int" in schema["x"]
-        assert "object" in schema["y"]
+        assert schema["y"] in {"object", "str"}
 
     def test_all_columns_present(self):
         """Test that all columns are in schema."""
@@ -172,7 +172,8 @@ class TestFormatChunk:
         result = sample.format_chunk(data, "dataframe")
 
         assert result["int_col"].dtype == "int64"
-        assert result["str_col"].dtype == "object"
+        assert pd.api.types.is_string_dtype(result["str_col"])
+        assert result["str_col"].tolist() == ["a", "b"]
 
 
 class TestSampleJson:
