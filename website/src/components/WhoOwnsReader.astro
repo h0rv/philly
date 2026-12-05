@@ -1,0 +1,64 @@
+---
+import Core from './WhoOwnsCore.astro';
+import Buyers from './WhoOwnsBuyers.astro';
+import Residents from './WhoOwnsResidents.astro';
+import Transparency from './WhoOwnsTransparency.astro';
+import MapExplorer from './WhoOwnsMapAppendix.astro';
+import Methods from './WhoOwnsMethods.astro';
+import Trust from './WhoOwnsTrust.astro';
+import { locations } from '../lib/property-reader.mjs';
+import { readerReady } from '../lib/property-sources.mjs';
+import '../styles/property-reader.css';
+const ready = await readerReady();
+const base = import.meta.env.BASE_URL;
+---
+<header class="nameplate">
+  <a href={base} aria-label="Philly home" class="nameplate-brand">Philly</a>
+  <span class="desk">Public records</span>
+  <nav aria-label="Breadcrumb" class="reader-crumbs"><a href={`${base}explorations/`}>Explorations</a><span aria-hidden="true">/</span><span aria-current="page">Who owns Philly?</span></nav>
+</header>
+{ready ? <>
+  <nav aria-label="Story topics" class="reader-topics">{locations.map(({id,label}) => <a href={`#${id}`}>{label}</a>)}</nav>
+  <aside aria-label="Archived bookmarks" class="reader-bookmarks">
+    <a id="w8-panel-concentration" href="#ownership">Go to the ownership comparison</a>
+    <a id="w8-panel-mail" href="?map=mail#neighborhood-maps">Open the mail destination maps</a>
+    <a id="w8-panel-squeeze" href="?map=pressure#neighborhood-maps">Open the housing pressure maps</a>
+    <a id="w8-panel-wall" href="#transparency">Read where the ownership records stop</a>
+  </aside>
+  <article data-reader-story class="feature">
+    <section id="ownership" data-reader-chapter="ownership" tabindex="-1"><Core /></section>
+    <section id="buyers" data-reader-chapter="buyers" tabindex="-1"><Buyers /></section>
+    <MapExplorer />
+    <section id="residents" data-reader-chapter="residents" tabindex="-1"><Residents /></section>
+    <section id="transparency" data-reader-chapter="transparency" tabindex="-1"><Transparency /></section>
+  </article>
+  <div class="reader-endmatter"><Trust><p><a href="#methodology">Methodology, reproducibility &amp; raw archives</a></p></Trust></div>
+  <Methods />
+  <p class="back-top"><a href="#ownership">Back to the start</a></p>
+</> : <section><h1>Who owns Philly?</h1><p>The records for this story are unavailable in this build.</p></section>}
+<script>
+  // Open linked disclosures even when the destination is the details itself.
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    if (target instanceof HTMLAnchorElement && target.closest('.reader-bookmarks')) {
+      // Translate the old bookmark without fetching this same story a second time.
+      const dest = new URL(target.href);
+      history.replaceState(history.state, '', dest);
+      const anchor = document.getElementById(dest.hash.slice(1));
+      if (anchor instanceof HTMLDetailsElement) anchor.open = true;
+      const picker = document.querySelector<HTMLSelectElement>('[data-map-picker] select');
+      if (picker && dest.hash === '#neighborhood-maps') {
+        picker.value = dest.searchParams.get('map') || 'rentals';
+        picker.dispatchEvent(new Event('change'));
+      }
+      anchor?.scrollIntoView();
+      return;
+    }
+    for (let el: HTMLElement | null = target; el; el = el.parentElement) {
+      if (el instanceof HTMLDetailsElement && !el.open) el.open = true;
+    }
+  }
+  addEventListener('hashchange', reveal);
+  reveal();
+</script>

@@ -1,5 +1,17 @@
 export const explorations = [
   {
+    slug: 'who-owns-philly',
+    title: 'Who owns Philly?',
+    summary: 'Explore who holds assessed property value, where owners receive mail, and what public records can establish about housing pressure and compliance.',
+    tags: ['Property', 'Neighborhoods', 'Public records'],
+    featured: true,
+    // Astro builds the page and its JS/CSS. Only this public receipt is copied.
+    requiredFiles: ['evidence/w8-site.json'],
+    publishFiles: ['evidence/w8-site.json'],
+    verify: { file: 'evidence/w8-site.json', manifest: 'evidence/wave8-manifest.sha256' },
+    buildHint: 'Release the verified Wave 8 site receipt. Do not substitute a raw database or test fixture.',
+  },
+  {
     slug: 'philly-timelapse',
     title: 'City Atlas',
     summary:

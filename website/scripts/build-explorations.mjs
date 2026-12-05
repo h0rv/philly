@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { explorations } from '../config/explorations.mjs';
+import { verifiedReceipt } from './verify-receipt.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const websiteRoot = path.resolve(__dirname, '..');
@@ -69,10 +70,22 @@ async function main() {
     }
 
     const ready = missingFiles.length === 0;
+    const seal = exploration.verify;
+    let receipt;
+    // Both absent means pending. A partial or mismatched release is a build error.
+    if (seal && (ready || await exists(path.join(sourceDir, seal.manifest)))) {
+      receipt = await verifiedReceipt(sourceDir, seal.file, seal.manifest);
+    }
 
     if (ready) {
       for (const relativePath of exploration.publishFiles ?? requiredFiles) {
-        await copyEntry(sourceDir, targetDir, relativePath);
+        if (seal?.file === relativePath) {
+          const target = path.join(targetDir, relativePath);
+          await ensureDir(target);
+          await fs.writeFile(target, receipt);
+        } else {
+          await copyEntry(sourceDir, targetDir, relativePath);
+        }
       }
     }
 

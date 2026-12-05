@@ -1,0 +1,47 @@
+---
+import { readFile } from 'node:fs/promises';
+import { publicDir } from 'astro:config/server';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import explorations from '../../../data/explorations.generated.json';
+import '../../../../../explorations/who-owns-philly/src/who_owns_philly/web/w8.css';
+
+const base = import.meta.env.BASE_URL;
+const released = explorations.some((entry) => entry.slug === 'who-owns-philly' && entry.ready);
+// Read only the verified copy made by the sync step. Ship a readable report
+// in the actual HTML, including to readers without JavaScript.
+const receiptPath = new URL('explorations/who-owns-philly/evidence/w8-site.json', publicDir);
+const receipt = released ? JSON.parse(await readFile(receiptPath, 'utf8')) : null;
+const sections = [
+  ['concentration', 'The 80/20 question'], ['mail', 'Where money mails'],
+  ['squeeze', 'The squeeze map'], ['wall', 'Compliance and transparency'],
+];
+---
+<BaseLayout title="Who owns Philly? | Property records" description="Explore property concentration, mailing destinations, housing pressure and the limits of Philadelphia public records.">
+  <header>
+    <a href={`${base}explorations/`}>All explorations</a>
+    <p>PUBLIC RECORDS / PHILADELPHIA</p>
+    <h1>Who owns Philly?</h1>
+    <p>Compare what owners hold with where the tax mail goes. See which questions the public records can answer and which they leave open.</p>
+  </header>
+  {released ? <div data-w8 data-layout="report" data-src="./evidence/w8-site.json">
+    <p>Evidence edition: {receipt.asOf}. <a href="./evidence/w8-site.json">Read the public data (JSON)</a></p>
+    <nav aria-label="Wave 8 views" class="w8-tabs">{sections.map(([key, label], i) => <a href={`#w8-panel-${key}`}>{i+1}. {label}</a>)}</nav>
+    {sections.map(([key, label]) => <section id={`w8-panel-${key}`}><h2>{label}</h2>{receipt[key]?.finding && <p class="w8-finding">{receipt[key].finding}</p>}</section>)}
+  </div>
+    : <p>The verified Wave 8 public evidence is not available in this build. No results are shown.</p>}
+  {released && <aside aria-label="Sources and verification"><h2>Check the records</h2>
+    <p><a href="https://github.com/h0rv/philly/blob/HEAD/explorations/who-owns-philly/docs/WAVE8_REFOCUS.md">Read the full report and source notes</a>. The notes give exact counts, links to the publishers and cases where the records do not support a conclusion.</p>
+    <p><a href="https://github.com/h0rv/philly/blob/HEAD/explorations/who-owns-philly/docs/WAVE8_REPLAY.md">Reproduce the maps and verify the snapshot</a>.</p>
+  </aside>}
+  <noscript>Enable JavaScript to use the four interactive views.</noscript>
+</BaseLayout>
+<script>
+  import { mount } from '../../../../../explorations/who-owns-philly/src/who_owns_philly/web/w8.js';
+  const root = document.querySelector('[data-w8]');
+  if (root) mount(root);
+</script>
+<style>
+  :global(main:has([data-w8])) { width: min(1120px, calc(100% - 32px)); }
+  header { max-width: 68ch; }
+  header > a { font-size: 0.9em; }
+</style>

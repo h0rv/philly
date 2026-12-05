@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { Content } from '../../../../../../explorations/who-owns-philly/docs/CORPORATE_UMBRELLAS.md';
+import { available, attachments, checked, report } from '../../../../lib/capital-pipelines.mjs';
+const ready = available();
+if (ready) await checked(report);
+---
+<BaseLayout title="Who Owns Philly? Corporate Umbrellas & Capital Pipelines" description="How Philadelphia's deeds, mortgage assignments, rental licenses and state filings connect companies, and which of those records establish ownership.">
+  {ready ? <article><Content />
+    <section aria-labelledby="sources"><h2 id="sources">Check the records</h2>
+      <p>The public files name organizations. They do not list individual borrowers, residents or their addresses.</p>
+      <ul>{Array.from(attachments, ([url, [, label]]) => <li><a href={`./${url}`}>{label}</a></li>)}</ul>
+    </section>
+  </article> : <section><h1>Corporate Umbrellas &amp; Capital Pipelines</h1><p>The verified report is not available in this build.</p></section>}
+</BaseLayout>
+<style>
+  article { max-width: 76ch; overflow-wrap: anywhere; }
+  article :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+  article :global(th), article :global(td) { padding: .35rem .75rem; text-align: start; }
+</style>

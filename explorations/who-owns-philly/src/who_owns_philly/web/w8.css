@@ -1,0 +1,55 @@
+/* Shared by the standalone Astro report and the local map edition. Scope every rule. */
+[data-w8] {
+  --w8-ink: #17352d; --w8-muted: #3e594f; --w8-line: #aabeb3; --w8-surface: #fffefa; --w8-focus: #ab3d12;
+  display: block; color-scheme: light; color: var(--w8-ink); background: var(--w8-surface);
+  font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere;
+  margin-block: 1.25rem; border: 1px solid var(--w8-line); padding: clamp(.8rem, 2vw, 1.8rem);
+}
+[data-w8] *, [data-w8] *::before, [data-w8] *::after { box-sizing: border-box; }
+[data-w8] [hidden] { display: none !important; }
+[data-w8] :focus-visible { outline: 3px solid var(--w8-focus); outline-offset: 2px; }
+[data-w8] :is(h2,h3,h4) { color: var(--w8-ink); font-family: Georgia, serif; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; margin: .9em 0 .33em; }
+[data-w8] h2 { font-size: clamp(1.75rem, 4vw, 2.8rem); }
+[data-w8] h3 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); }
+[data-w8] h4 { font-size: 1.25rem; }
+[data-w8] p { max-width: 80ch; margin: .6em 0 1em; }
+[data-w8] .w8-finding { font: 1.25rem/1.45 Georgia,serif; max-width: 68ch; }
+[data-w8] a { color: #135840; }
+[data-w8] section { border-top: 2px solid var(--w8-ink); padding-top: .25rem; margin-block: .8rem 1.8rem; scroll-margin-block-start: .5rem; }
+[data-w8] .w8-tabs, [data-w8] .w8-controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1.1rem; }
+[data-w8] :is(button,select), [data-w8] .w8-tabs a { color: var(--w8-ink); background: var(--w8-surface); border: 1px solid var(--w8-line); padding: .5rem .7rem; border-radius: .2rem; min-height: 44px; font: inherit; text-decoration: none; cursor: pointer; max-width: 100%; }
+[data-w8] .w8-tabs a { display: inline-flex; align-items: center; text-decoration: underline; }
+[data-w8] button[aria-selected=true] { background: #174f3c; color: white; }
+[data-w8] .w8-field { display: grid; align-content: start; gap: .15rem; min-width: 0; max-width: 100%; }
+[data-w8] label { font-weight: 650; }
+[data-w8] select { width: fit-content; font-weight: 400; }
+[data-w8] .w8-pair, [data-w8] .w8-mapgrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; align-items: start; }
+[data-w8] .w8-pair > div, [data-w8] .w8-detail, [data-w8] figure { padding: 1rem; border: 1px solid var(--w8-line); background: #f3f7f3; min-width: 0; }
+[data-w8] .w8-pair h3, [data-w8] .w8-detail :first-child { margin-top: 0; }
+[data-w8] .w8-big { display: block; font: bold clamp(2rem, 5vw, 3.8rem)/1.15 Georgia,serif; }
+[data-w8] meter { display: block; width: 100%; height: 1.3rem; accent-color: #296f52; }
+[data-w8] .w8-detail { margin: .65rem 0; }
+[data-w8] .w8-source, [data-w8] figcaption { color: var(--w8-muted); font-size: .87rem; }
+[data-w8] dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap: .7rem; margin: .65rem 0; }
+[data-w8] dt { font-size: .86rem; }
+[data-w8] dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+[data-w8] .w8-mapgrid { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
+[data-w8] figure { display: block; margin: 0; background: #f3f4eb; }
+[data-w8] figure svg { display: block; width: 100%; height: clamp(300px, 53vh, 530px); }
+[data-w8] svg path[role=button] { cursor: pointer; stroke: #455a50; stroke-width: .55px; vector-effect: non-scaling-stroke; }
+[data-w8] svg path[aria-pressed=true], [data-w8] svg path[role=button]:focus-visible { stroke: #862e0b; stroke-width: 2.5px; }
+[data-w8] figcaption { margin-top: .5rem; }
+[data-w8] .w8-ramp { display: flex; height: .65rem; width: 9rem; margin: .4rem 0; }
+[data-w8] .w8-ramp i { flex: 1; }
+[data-w8] summary { cursor: pointer; padding: .65rem .1rem; min-height: 44px; font-weight: 650; }
+[data-w8] .w8-table { overflow-x: auto; max-width: 100%; margin: 1rem 0; }
+[data-w8] table { border-collapse: collapse; width: 100%; font: .92rem/1.4 system-ui,sans-serif; font-variant-numeric: tabular-nums; }
+[data-w8] caption { text-align: left; font-weight: 700; padding: .4rem 0; }
+[data-w8] :is(th,td) { text-align: start; vertical-align: top; border-bottom: 1px solid var(--w8-line); padding: .55rem .4rem; }
+[data-w8] thead th { background: #edf3ed; }
+@media (max-width: 700px) {
+  [data-w8] .w8-pair, [data-w8] .w8-mapgrid { grid-template-columns: minmax(0,1fr); }
+  [data-w8] .w8-controls > .w8-field, [data-w8] select { width: 100%; }
+  [data-w8] .w8-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  [data-w8] .w8-tabs :is(button,a) { font-size: .9rem; }
+}

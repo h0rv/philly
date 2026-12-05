@@ -36,6 +36,8 @@ wordmark adapted from [sprts](https://github.com/h0rv/sprts) with
 `/explorations/city-atlas/`, alongside the existing exploration gallery. The MCP catalog is generated from the packaged YAML with
 `cd mcp && npm run catalog`.
 
+[Who owns Philly?](explorations/who-owns-philly/docs/README.md) follows the names on Philadelphia deeds, the lenders behind home purchases and what residents reported about their housing.
+
 ## Quick Start
 
 ```python

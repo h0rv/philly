@@ -1,0 +1,39 @@
+---
+import WhoOwnsBars from './WhoOwnsBars.astro';
+import PhillyLocator from './PhillyLocator.astro';
+---
+<header class="front-page">
+  <div class="front-copy">
+    <p class="eyebrow">A Philadelphia property investigation</p>
+    <h1>Who owns Philly?</h1>
+    <h2 class="short-answer">The short answer</h2>
+    <ul class="takeaways" data-takeaways role="list" aria-label="Key findings">
+      <li><a href="#address-comparison">Property value</a><p>No single name holds most private street addresses. The top fifth holds <strong>62.5%</strong> of private property value, or <strong>54.8%</strong> when ranked on housing alone.</p></li>
+      <li><a href="#buyers">Home sales</a><p>Companies bought over <strong>1 in 4</strong> homes in the 2026 sales we checked. Across the study, <strong>61.3%</strong> of company purchases had no mortgage match on the home within 30 days of sale. Median resale jumps before costs were <strong>$70,000</strong> within 180 days and <strong>$102,000</strong> within 365 days. For most resales within a year, we found no record of the City issuing a building permit for that home between the two sales.</p></li>
+      <li><a href="#residents">Housing complaints</a><p>Among owners with scattered properties, the <strong>10%</strong> with the most complaints held <strong>22.7%</strong> of residential accounts but drew <strong>40.6%</strong> of complaints the following year. A deed can name an LLC without naming the person behind it.</p></li>
+    </ul>
+  </div>
+  <PhillyLocator />
+</header>
+<section data-fact="core-split" id="address-comparison" class="ownership-spread">
+  <WhoOwnsBars title="The top fifth holds more than half of Philadelphia's housing value"
+    caption="We ranked the names on private property records separately for each measure."
+    source="Source: Philadelphia Office of Property Assessment, file last modified November 23, 2026; downloaded December 2, 2026."
+    rows={[
+      { label: 'Street addresses', value: 37.5 },
+      { label: 'Assessed value of all private property', value: 62.5, detail: '$135.4 billion' },
+      { label: 'Assessed value of housing alone', value: 54.8, detail: '$92.6 billion' },
+      { label: 'Assessed value after removing the 100 most valuable sites', value: 60.0 },
+    ]} />
+  <div class="measure-notes">
+    <p class="eyebrow">Reading the assessment roll</p>
+    <h2>What counts as an address?</h2>
+    <p>A rowhouse and an apartment tower can each count as one street address. We counted each address once per owner name. Different companies can share an owner whose name never appears on the deed.</p>
+    <p>An assessment is the City's estimate of a property's value before subtracting any mortgage debt. One lender can finance hundreds of company borrowers without owning their homes.</p>
+    <details id="assessment-check" class="check-note" data-fact="core-context">
+      <summary>How we checked the assessment year</summary>
+      <p>The City’s 2027 assessments take effect January 1, 2027. We used the market values in the property file. Those values matched the 2027 assessments for every account we could check.</p>
+      <p>Four private accounts had no match. We kept their file values, so we cannot assign the whole chart to a single tax year.</p>
+    </details>
+  </div>
+</section>

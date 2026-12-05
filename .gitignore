@@ -30,6 +30,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+# Astro uses lib for source modules, not installed packages.
+!website/src/lib/
 lib64/
 parts/
 sdist/

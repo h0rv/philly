@@ -1,0 +1,94 @@
+---
+import WhoOwnsBars from './WhoOwnsBars.astro';
+import PropertyMapPlate from './PropertyMapPlate.astro';
+---
+<header class="chapter-head">
+  <p class="eyebrow">Deeds &amp; debt</p>
+  <h2>Are foreign buyers or Wall Street taking over?</h2>
+  <p class="lede">To find out who bought a home, start with the deed. Neither a mailing address outside Philadelphia nor a lender's name proves that an outside investor owns the home.</p>
+</header>
+<section data-fact="buyers-share" class="buying-spread">
+  <WhoOwnsBars title="Companies made more than a quarter of the recent home purchases we could compare"
+    caption="We compared sales recorded January 1 through October 16 each year, including those where we couldn't tell the buyer type."
+    source="Source: Philadelphia Department of Records, deeds through October 16, 2026."
+    rows={[
+      { label: '2015', value: 19.1 },
+      { label: '2025', value: 28.1 },
+      { label: '2026', value: 27.4 },
+    ]} />
+  <div class="buyer-context"><p data-fact="buyers-mail">Of the 79,018 private property accounts with mail going outside Philadelphia, we could confirm a foreign mailing address for only 13. More than a third of private property accounts with active residential rental licenses (35.6%) had mail going outside the city. A mailing address tells us where the owner gets mail, not where they live or where their money came from.</p>
+  <p data-fact="buyers-tracts">In 15 census tracts we picked for falling homeownership and rising costs, companies made 33.9% of purchases from 2020 through 2024. We didn't use buyer names to pick those areas. The sales don't tell us who moved or why.</p>
+  <p data-fact="buyers-mortgage">Where we could check the full 30 days before and after the sale, we found no mortgage filed on the property for 61.3% of company purchases and 24.6% of purchases under personal names. Buyers could still borrow against another property.</p></div>
+</section>
+<figure id="financing" class="buyer-figure" data-story-figure="financing" data-fact="buyers-rights" aria-labelledby="financing-title">
+  <figcaption>
+    <h3 id="financing-title">How a lender can finance a rowhome without owning it</h3>
+  </figcaption>
+  <div class="record-flow">
+    <div class="record-step">
+      <h4>An LLC buys the home</h4>
+      <p>The deed names the company as the buyer. It may not name the people who own the company.</p>
+    </div>
+    <div class="record-step">
+      <h4>A lender finances the buyer</h4>
+      <p>Kiavi, formerly LendingHome, appeared on <strong>1,642 mortgages</strong> across <strong>926 company borrower names</strong>.</p>
+    </div>
+    <div class="record-step">
+      <h4>The lender can transfer the debt</h4>
+      <p>Separate records show <strong>49 transfers</strong> from Kiavi or LendingHome to LHOME trusts and <strong>189</strong> from Commercial Lender LLC to Toorak Capital Partners.</p>
+    </div>
+  </div>
+  <p class="graphic-limit">A shared lender shows a financing pipeline, not common ownership.</p>
+  <p class="graphic-note">A transfer gives the recipient rights to the debt, not the home. No shared loan number ties these transfers to a specific mortgage.</p>
+  <p class="buyer-source">Source: Philadelphia Department of Records, mortgages and transfers of mortgage rights, 2018 through October 16, 2026.</p>
+</figure>
+
+<figure id="record-checks" class="buyer-figure" data-story-figure="resales" aria-labelledby="resales-title">
+  <figcaption>
+    <h3 id="resales-title">Quick resales: what the prices and building permits show</h3>
+  </figcaption>
+  <div class="resale-parts">
+    <div data-fact="buyers-resale">
+      <h4>Median price jump</h4>
+      <p class="spread-label">Resold within 180 days <strong>$70,000</strong></p>
+      <div class="spread-track" aria-hidden="true"><span style="width: calc(100% * 70 / 102)"></span></div>
+      <p class="spread-label">Resold within 365 days <strong>$102,000</strong></p>
+      <div class="spread-track" aria-hidden="true"><span></span></div>
+    </div>
+    <div data-fact="buyers-followup">
+      <h4>Building permits between sales</h4>
+      <p class="permit-share">For about <strong>89%</strong> of resales within a year, we found no record of the City issuing a building permit for that home between purchase and resale.</p>
+      <p>That was <strong>1,870 of the 2,093</strong> resales we checked. The records alone can’t tell us whether anyone renovated the home.</p>
+    </div>
+  </div>
+  <p class="graphic-limit">Price jump is not net profit, and cosmetic work does not always require a permit.</p>
+  <p class="graphic-note">The price change leaves out repairs, taxes and closing costs. In the small groups we could follow afterward, homes where we found no building permit weren't clearly more likely to draw a complaint or citation.</p>
+  <p class="buyer-source">Sources: Philadelphia Department of Records, deeds from 2018 through October 16, 2026; Philadelphia Department of Licenses and Inspections, building permits and citations; Philly311 complaint records.</p>
+</figure>
+<PropertyMapPlate />
+
+<style>
+  .buyer-context p + p { margin-top: .85rem; }
+  .graphic-limit { font: 600 1.06rem/1.45 Georgia, serif; }
+  .graphic-note { max-width: 84ch; }
+  .record-flow { counter-reset: step; }
+  .record-step h4::before { counter-increment: step; content: counter(step, decimal-leading-zero) '  ' / ''; font: italic 1.25rem/1 Georgia,serif; color: var(--reader-rust); }
+  .buyer-figure { display: block; margin: 2.6rem 0; padding: 1rem 0 0; border: 0; border-top: 1px solid var(--ink); background: transparent; }
+  .buyer-figure figcaption p { max-width: 75ch; }
+  .record-flow, .resale-parts { display: grid; gap: 2.5rem; margin-block: 1rem; padding-block: 1rem; border-block: 1px solid var(--rule); }
+  .record-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .resale-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .buyer-figure h4 { margin: 0; font: 650 1rem/1.35 var(--reader-sans); color: var(--reader-accent); }
+  .record-step { position: relative; }
+  .record-step:not(:last-child)::after { content: ''; position: absolute; top: .35rem; right: -1.4rem; width: .6rem; height: .6rem; border: solid var(--reader-rust); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  .spread-label { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; }
+  .spread-label strong, .permit-share strong { font: 500 1.6rem/1.2 Georgia, serif; color: var(--reader-accent); }
+  .permit-share strong { font-size: 2.2rem; }
+  .spread-track { height: .7rem; background: var(--well); }
+  .spread-track span { display: block; height: 100%; border-top: .7rem solid var(--reader-accent); }
+  .buyer-source { color: var(--quiet); font-size: .88rem; }
+  @media (max-width: 740px) {
+    .record-flow, .resale-parts { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .record-step:not(:last-child)::after { top: auto; bottom: -.7rem; left: .2rem; transform: rotate(135deg); }
+  }
+</style>
