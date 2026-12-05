@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { explorations } from '../config/explorations.mjs';
+import { verifiedReceipt } from './verify-receipt.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const websiteRoot = path.resolve(__dirname, '..');
@@ -25,16 +26,14 @@ async function ensureDir(filePath) {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
 }
 
-async function copyEntry(sourceDir, targetDir, relativePath) {
-  const sourcePath = path.join(sourceDir, relativePath);
-  const targetPath = path.join(targetDir, relativePath);
+async function copyEntry(sourcePath, targetPath) {
   const stat = await fs.stat(sourcePath);
 
   if (stat.isDirectory()) {
     await fs.mkdir(targetPath, { recursive: true });
     const entries = await fs.readdir(sourcePath, { withFileTypes: true });
     for (const entry of entries) {
-      await copyEntry(sourceDir, targetDir, path.join(relativePath, entry.name));
+      await copyEntry(path.join(sourcePath, entry.name), path.join(targetPath, entry.name));
     }
     return;
   }
@@ -69,10 +68,23 @@ async function main() {
     }
 
     const ready = missingFiles.length === 0;
+    const seal = exploration.verify;
+    let receipt;
+    // A released, checksummed exploration must build in a clean checkout.
+    if (seal) {
+      receipt = await verifiedReceipt(sourceDir, seal.file, seal.manifest);
+    }
 
     if (ready) {
-      for (const relativePath of exploration.publishFiles ?? requiredFiles) {
-        await copyEntry(sourceDir, targetDir, relativePath);
+      for (const entry of exploration.publishFiles ?? requiredFiles) {
+        const { source, output } = typeof entry === 'string' ? { source: entry, output: entry } : entry;
+        const target = path.join(targetDir, output);
+        if (source === seal?.file) {
+          await ensureDir(target);
+          await fs.writeFile(target, receipt);
+        } else {
+          await copyEntry(path.join(sourceDir, source), target);
+        }
       }
     }
 

@@ -1,0 +1,7 @@
+# Joint mortgages on properties held under different LLC names
+
+Public method extract. Among 367,684 original Philadelphia mortgage documents recorded from January 2018 through October 16, 2026, one met every test for joint financing on properties held by different LLCs. Two additional documents had dated deeds for more than one named LLC but did not meet the full test. These counts are a lower bound, not an estimate of how common joint financing was.
+
+The [City transfer index](https://opendataphilly.org/datasets/real-estate-transfers/) repeats the list of parties for each property on a mortgage. That list alone cannot establish which company held which property. We reconciled every row of each document. For the strict test we required one organizational creditor, at least two distinct LLC borrowers, and a distinct account and site for each listed property, verified on the assessment roll. For every site, the last unambiguous title event before financing had to be a qualifying ordinary deed to one named LLC. Every named LLC needed its own deed evidence. We did not guess the order of tied recordings or infer past title from the current assessment roll.
+
+We examined 109 main candidates and 198 additional candidates under a narrower check. Across both groups, 304 lacked qualifying deeds for two distinct LLC titles. A single document covering several sites is not several loans. The index did not establish original principal, guarantees, balances or common ownership of the companies. The debt amount is unknown, not zero.

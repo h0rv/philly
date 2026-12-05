@@ -10,5 +10,5 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   base: isGitHubPagesBuild && !hasCustomSiteUrl ? `/${repoName}/` : '/',
-  site: hasCustomSiteUrl ? siteUrl : owner ? `https://${owner}.github.io` : 'http://localhost:4321',
+  site: hasCustomSiteUrl ? siteUrl : isGitHubPagesBuild && owner ? `https://${owner}.github.io` : 'https://philly.horv.co',
 });

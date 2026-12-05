@@ -1,0 +1,59 @@
+{
+  "publication": "Recorded mortgages on properties held by different LLCs",
+  "unit": "Original mortgage documents recorded from 2018 through partial 2026, not individual properties. The index does not establish principal or ownership of the LLCs.",
+  "mortgage_documents_screened": 367684,
+  "mortgage_property_rows": 419739,
+  "by_recording_year": [
+    {
+      "recording_year": 2018,
+      "mortgage_documents": 37657,
+      "documents_reaching_strict_site_check": 8
+    },
+    {
+      "recording_year": 2019,
+      "mortgage_documents": 40782,
+      "documents_reaching_strict_site_check": 5
+    },
+    {
+      "recording_year": 2020,
+      "mortgage_documents": 49550,
+      "documents_reaching_strict_site_check": 19
+    },
+    {
+      "recording_year": 2021,
+      "mortgage_documents": 49744,
+      "documents_reaching_strict_site_check": 8
+    },
+    {
+      "recording_year": 2022,
+      "mortgage_documents": 58735,
+      "documents_reaching_strict_site_check": 27
+    },
+    {
+      "recording_year": 2023,
+      "mortgage_documents": 32548,
+      "documents_reaching_strict_site_check": 15
+    },
+    {
+      "recording_year": 2024,
+      "mortgage_documents": 34410,
+      "documents_reaching_strict_site_check": 14
+    },
+    {
+      "recording_year": 2025,
+      "mortgage_documents": 36033,
+      "documents_reaching_strict_site_check": 7
+    },
+    {
+      "recording_year": 2026,
+      "mortgage_documents": 28225,
+      "documents_reaching_strict_site_check": 6
+    }
+  ],
+  "strict_and_additional_checks": {
+    "mortgages_examined": 307,
+    "supported_deeds_for_fewer_than_two_llcs": 304,
+    "supported_deeds_for_multiple_llcs_but_not_all_parties_and_sites": 2,
+    "all_llcs_and_sites_supported": 1
+  }
+}

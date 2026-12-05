@@ -1,4 +1,18 @@
+export const propertyMap = { source: 'publication/w8-site.json', output: 'evidence/w8-site.json' };
+
 export const explorations = [
+  {
+    slug: 'who-owns-philly',
+    title: 'Who owns Philly?',
+    summary: 'Who holds Philadelphia’s property value? Follow the names on the deeds, the lenders on the mortgages and the housing problems residents reported.',
+    tags: ['Property', 'Neighborhoods', 'Public records'],
+    featured: true,
+    // Keep the historical download URL, but publish only the verified aggregate extract.
+    requiredFiles: [propertyMap.source],
+    publishFiles: [propertyMap],
+    verify: { file: propertyMap.source, manifest: 'publication/manifest.sha256' },
+    buildHint: 'Release the verified public map extract. Do not substitute the archived file.',
+  },
   {
     slug: 'philly-timelapse',
     title: 'City Atlas',

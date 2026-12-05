@@ -1,0 +1,107 @@
+{
+  "publication": "Recorded mortgages by lender category before the name review",
+  "unit": "Mortgage documents with company borrowers and verified residential collateral. A document can cover several properties. The 2026 recording year is partial.",
+  "cohort": {
+    "documents": 40323,
+    "property_rows": 50246,
+    "verified_lender_documents": 17817,
+    "unattributed_documents": 22506
+  },
+  "by_recording_year": [
+    {
+      "recording_year": 2018,
+      "mortgage_documents": 3643,
+      "documents_with_verified_lender": 1633
+    },
+    {
+      "recording_year": 2019,
+      "mortgage_documents": 4107,
+      "documents_with_verified_lender": 1814
+    },
+    {
+      "recording_year": 2020,
+      "mortgage_documents": 3382,
+      "documents_with_verified_lender": 1585
+    },
+    {
+      "recording_year": 2021,
+      "mortgage_documents": 3698,
+      "documents_with_verified_lender": 1633
+    },
+    {
+      "recording_year": 2022,
+      "mortgage_documents": 6995,
+      "documents_with_verified_lender": 3333
+    },
+    {
+      "recording_year": 2023,
+      "mortgage_documents": 4285,
+      "documents_with_verified_lender": 1976
+    },
+    {
+      "recording_year": 2024,
+      "mortgage_documents": 4647,
+      "documents_with_verified_lender": 1974
+    },
+    {
+      "recording_year": 2025,
+      "mortgage_documents": 5460,
+      "documents_with_verified_lender": 2377
+    },
+    {
+      "recording_year": 2026,
+      "mortgage_documents": 4106,
+      "documents_with_verified_lender": 1492
+    }
+  ],
+  "by_lender_category": [
+    {
+      "sector": "unverified organization or roster",
+      "documents": 14670
+    },
+    {
+      "sector": "HMDA nonbank mortgage company",
+      "documents": 7334
+    },
+    {
+      "sector": "unattributed, possibly individual",
+      "documents": 7227
+    },
+    {
+      "sector": "FDIC bank",
+      "documents": 5724
+    },
+    {
+      "sector": "PA licensed nonbank mortgage lender",
+      "documents": 2447
+    },
+    {
+      "sector": "NCUA credit union",
+      "documents": 2307
+    },
+    {
+      "sector": "multiple or unresolved co-mortgagees",
+      "documents": 537
+    },
+    {
+      "sector": "borrower also named as mortgagee",
+      "documents": 43
+    },
+    {
+      "sector": "nominee only",
+      "documents": 28
+    },
+    {
+      "sector": "ADV private debt fund",
+      "documents": 4
+    },
+    {
+      "sector": "ADV private fund; debt strategy unverified",
+      "documents": 1
+    },
+    {
+      "sector": "missing or incomplete mortgagee",
+      "documents": 1
+    }
+  ]
+}

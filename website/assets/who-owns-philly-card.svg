@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Who owns Philly?</title><desc id="desc">A Philadelphia property records guide to owners, buyers and lenders.</desc>
+  <rect width="1200" height="630" fill="#faf9f3"/><path d="M70 76H1130M70 543H1130" stroke="#173f56" stroke-width="3"/>
+  <text x="70" y="142" font-family="Arial, sans-serif" font-size="32" font-weight="bold" letter-spacing="3" fill="#13567a">PHILADELPHIA PROPERTY RECORDS</text>
+  <text x="62" y="336" font-family="Georgia, serif" font-size="113" font-weight="bold" fill="#192e3a">Who owns Philly?</text>
+  <text x="70" y="436" font-family="Georgia, serif" font-size="47" fill="#294b60">What the deeds and mortgages tell us.</text>
+</svg>

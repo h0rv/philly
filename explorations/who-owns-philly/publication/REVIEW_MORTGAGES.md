@@ -1,0 +1,7 @@
+# Lenders on purchases followed by resale within a year
+
+Public method extract. Of 2,093 screened resales, 1,453 had a sole company buyer on the first deed. For 1,436, the mortgage records covered the full 30 days before and after purchase. We found one qualifying mortgage on 426 purchases and could identify the institution on 91 of them. Kiavi Funding ranked first with 50, all recorded on purchase day. Commercial Lender LLC had 13 and Finance of America Commercial LLC had eight. These are counts of linked purchases, not market shares.
+
+We checked all original mortgages on the assessment account, not just those naming a known lender. We required one mortgage on one verified residential property, the whole borrower name to match the buyer and the property details to agree with the deed, including its map reference. The mortgage had to be recorded before the resale was signed. We withheld competing mortgages or overlapping purchase windows. Failure to find a match does not establish that the buyer paid cash. Even a same-day match cannot distinguish purchase financing from a refinance.
+
+Separately, we rechecked the original 40,323 company mortgages against financial registers and documented former or trading names. We identified the institution on 2,057 additional documents, raising coverage from 17,817 to 19,874 (49.3%). A supported lender type without a unique identity did not earn a named rank. Neither a mortgage nor a fund name tells us who supplied the money, how much was lent or whether it paid for repairs.

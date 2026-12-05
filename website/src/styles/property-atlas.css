@@ -1,0 +1,47 @@
+/* The public atlas uses the original boundary picker and table, not the parcel lookup. */
+#neighborhood-maps { background: var(--paper); border-bottom: 1px solid var(--rule); padding-bottom: 1rem; }
+#neighborhood-maps > summary { font: 500 clamp(2rem,3.5vw,3rem)/1.12 Georgia,serif; letter-spacing: -.045em; color: var(--ink); }
+[data-map-atlas] { min-width: 0; font: 1rem/1.5 var(--reader-sans); }
+[data-map-atlas] [hidden] { display: none !important; }
+[data-map-atlas] p { max-width: 76ch; }
+[data-map-atlas] .atlas-intro { display: flex; flex-wrap: wrap; align-items: start; gap: .4rem 2rem; justify-content: space-between; margin-bottom: .6rem; }
+[data-map-atlas] .atlas-intro > [data-topic] { max-width: 70ch; }
+[data-map-atlas] .atlas-intro > [data-map-picker] { max-width: 100%; margin-block: .25rem; }
+[data-map-atlas] .atlas-intro h3 { margin: .35rem 0; font: 550 1.06rem/1.35 var(--reader-sans); letter-spacing: normal; }
+[data-map-atlas] .atlas-intro p { margin: .35rem 0; color: var(--quiet); }
+[data-map-atlas] .atlas-panel { display: grid; grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr); align-items: start; border: 1px solid var(--rule); background: var(--reader-panel); }
+[data-map-atlas] .atlas-panel > div { min-width: 0; }
+[data-map-atlas] .atlas-panel > div:first-child { border-right: 1px solid var(--rule); }
+[data-map-atlas] .atlas-panel h3 { margin: 0; padding: .8rem 1rem 0; font: 500 1.4rem/1.15 Georgia,serif; }
+[data-map-atlas] .atlas-panel h3 + p { margin: .15rem 0 .55rem; padding-inline: 1rem; color: var(--quiet); font-size: .85rem; }
+[data-map-atlas] .atlas-sidebar { padding: 1rem; }
+[data-map-atlas] .atlas-sidebar h4 { margin: 0 0 .3rem; font: 500 1.4rem/1.2 Georgia,serif; }
+[data-map-atlas] .atlas-sidebar p { font-size: .95rem; }
+[data-map-atlas] .w8-controls { display: grid; gap: .5rem; margin-bottom: .8rem; }
+[data-map-atlas] .w8-field { display:grid; gap:.15rem; max-width:100%; min-width:0; }
+[data-map-atlas] label { font-size:.86rem; font-weight:650; }
+[data-map-atlas] select { width:100%; max-width:100%; min-height:44px; padding:.45em .6em; font:inherit; color:var(--ink); background:var(--reader-panel); border:1px solid #99ada0; border-radius:.15rem; }
+[data-map-atlas] figure { display:block; min-width:0; margin:0; padding:0; border:0; background:transparent; }
+[data-map-atlas] figure svg { display:block; width:100%; height:clamp(340px,49vh,480px); background:#e9efea; border-block:1px solid var(--rule); padding: .5rem; }
+[data-map-atlas] svg path[role=button] { cursor:pointer; stroke:#475f54; stroke-width:.6px; vector-effect:non-scaling-stroke; }
+[data-map-atlas] svg path[aria-pressed=true], [data-map-atlas] svg path[role=button]:focus-visible { stroke:var(--reader-rust); stroke-width:2.5px; }
+[data-map-atlas] .w8-detail { margin:1.2rem 0 .8rem; border-block:1px solid var(--rule); padding-block:.8rem; }
+[data-map-atlas] figcaption { padding:.6rem 1rem; }
+[data-map-atlas] figcaption, [data-map-atlas] .w8-source { color:var(--quiet); font-size:.84rem; }
+[data-map-atlas] .w8-ramp { display:flex; width:9rem; height:.6rem; margin:.25rem 0; }
+[data-map-atlas] .w8-ramp i { flex:1; }
+[data-map-atlas] details { border-top:1px solid var(--rule); margin-top:.4rem; }
+[data-map-atlas] summary { min-height:44px; padding:.55rem .1rem; font-weight:600; }
+[data-map-atlas] .atlas-panel details { margin:0; padding-inline:1rem; }
+[data-map-atlas] .atlas-panel > div:first-child > div > p:not(h3 + p) { padding-inline:1rem; }
+[data-map-atlas] .w8-table { max-width:100%; overflow-x:auto; margin:.65rem 0; }
+[data-map-atlas] table { width:100%; border-collapse:collapse; background:var(--reader-panel); font-size:.92rem; font-variant-numeric:tabular-nums; }
+[data-map-atlas] caption { font-weight:700; text-align:start; }
+[data-map-atlas] :is(th,td) { border-bottom:1px solid var(--rule); padding:.35rem .5rem; text-align:start; vertical-align:top; }
+@media(max-width:700px) {
+  [data-map-atlas] .atlas-intro { display:block; }
+  [data-map-atlas] .atlas-intro > [data-map-picker] { margin-block:.65rem; }
+  [data-map-atlas] .atlas-panel { grid-template-columns:minmax(0,1fr); }
+  [data-map-atlas] .atlas-panel > div:first-child { border:0; border-bottom:1px solid var(--rule); }
+  [data-map-atlas] figure svg { height:clamp(270px,38vh,370px); }
+}

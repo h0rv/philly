@@ -36,6 +36,8 @@ wordmark adapted from [sprts](https://github.com/h0rv/sprts) with
 `/explorations/city-atlas/`, alongside the existing exploration gallery. The MCP catalog is generated from the packaged YAML with
 `cd mcp && npm run catalog`.
 
+[Who owns Philly?](explorations/who-owns-philly/docs/README.md) follows the names on Philadelphia deeds, the lenders behind home purchases and what residents reported about their housing.
+
 ## Quick Start
 
 ```python
@@ -109,7 +111,7 @@ The site build does two things:
 2. Copies any ready exploration artifacts into `website/public/explorations/`
 
 Exploration publish metadata lives in `website/config/explorations.mjs`.
-If an exploration is missing required generated assets, it stays listed as build-pending instead of shipping a broken link.
+Unreleased explorations with missing assets stay pending. The build checks the published Who owns Philly? article, gallery link, maps and downloads before deployment. Missing or changed release files stop the build.
 
 ## License
 

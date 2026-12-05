@@ -1,0 +1,47 @@
+{
+  "publication": "Mortgage assignments and possible earlier mortgages",
+  "unit": "The citywide index counts recorded assignments of mortgage. Annual counts below are the reviewed direct assignments from selected lenders, not confirmed transfers of particular loans. The 2026 recording year is partial.",
+  "citywide_assignment_documents": 99053,
+  "selected_original_mortgage_documents": 5279,
+  "possible_earlier_selected_mortgages_with_shared_collateral": 1348,
+  "original_mortgages_confirmed_assigned": 0,
+  "reviewed_direct_assignments_by_recording_year": [
+    {
+      "recording_year": 2018,
+      "assignment_recordings": 52
+    },
+    {
+      "recording_year": 2019,
+      "assignment_recordings": 91
+    },
+    {
+      "recording_year": 2020,
+      "assignment_recordings": 156
+    },
+    {
+      "recording_year": 2021,
+      "assignment_recordings": 40
+    },
+    {
+      "recording_year": 2022,
+      "assignment_recordings": 193
+    },
+    {
+      "recording_year": 2023,
+      "assignment_recordings": 581
+    },
+    {
+      "recording_year": 2024,
+      "assignment_recordings": 545
+    },
+    {
+      "recording_year": 2025,
+      "assignment_recordings": 410
+    },
+    {
+      "recording_year": 2026,
+      "assignment_recordings": 312
+    }
+  ],
+  "interpretation": "Collateral in common is not proof that a specific loan was transferred. No confirmed link does not mean no loans were assigned."
+}

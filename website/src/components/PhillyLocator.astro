@@ -1,0 +1,114 @@
+---
+import { propertyMap } from '../../config/explorations.mjs';
+import { publicationFile } from '../lib/property-sources.mjs';
+
+type Point = [number, number];
+type Area = { geography: string; label: string; geometry: { type: string; coordinates: Point[][] } };
+
+const bytes = await publicationFile(propertyMap.source);
+const { areas }: { areas: Area[] } = JSON.parse(bytes.toString('utf8'));
+const neighborhoods = areas.filter(area => area.geography === 'Neighborhood');
+if (!neighborhoods.length || neighborhoods.some(area => area.geometry.type !== 'Polygon')) {
+  throw new Error('Expected neighborhood polygons in the public map receipt');
+}
+
+// North-up local projection, with longitude scaled at the middle latitude.
+const points = neighborhoods.flatMap(area => area.geometry.coordinates.flat());
+const lons = points.map(([lon]) => lon), lats = points.map(([, lat]) => lat);
+const west = Math.min(...lons), east = Math.max(...lons);
+const south = Math.min(...lats), north = Math.max(...lats);
+const scaleY = 352 / (north - south), scaleX = scaleY * Math.cos((north + south) * Math.PI / 360);
+const left = (440 - (east - west) * scaleX) / 2;
+function project([lon, lat]: Point): Point {
+  return [left + (lon - west) * scaleX, 14 + (north - lat) * scaleY];
+}
+const shapes = neighborhoods.map(({ label, geometry }) => ({ label, rings: geometry.coordinates.map(ring => ring.map(project)) }));
+const d = shapes.flatMap(({ rings }) => rings.map(ring =>
+  'M' + ring.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ') + 'Z'
+)).join('');
+
+// Put the pointer inside the polygon, even when its centroid falls outside.
+// On a horizontal slice, pairs of edge crossings enclose interior spans.
+function anchor(rings: Point[][]): Point {
+  const ys = rings[0].map(([, y]) => y);
+  const y = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const xs = rings.flatMap(ring => ring.flatMap(([x1, y1], i) => {
+    const [x2, y2] = ring[(i + 1) % ring.length];
+    return (y1 > y) !== (y2 > y) ? [x1 + (y - y1) * (x2 - x1) / (y2 - y1)] : [];
+  })).sort((a, b) => a - b);
+  let widest = 0;
+  for (let i = 2; i < xs.length; i += 2) {
+    if (xs[i + 1] - xs[i] > xs[widest + 1] - xs[widest]) widest = i;
+  }
+  if (!xs.length || xs.length % 2) throw new Error('Cannot place neighborhood label');
+  return [(xs[widest] + xs[widest + 1]) / 2, y];
+}
+const labels = [
+  { name: 'Chestnut Hill', bend: 109, end: 14, y: 82 },
+  { name: 'Tacony', bend: 331, end: 401, y: 185 },
+  { name: 'Old City', bend: 226, end: 300, y: 274 },
+].map(({ name, bend, end, y }) => {
+  const area = shapes.find(shape => shape.label === name);
+  if (!area) throw new Error(`Locator label missing from receipt: ${name}`);
+  return { label: area.label, point: anchor(area.rings), bend, end, y };
+});
+---
+<figure class="philly-locator" data-philly-locator>
+  <a class="plate-link" href="#neighborhood-maps" aria-labelledby="locator-cta locator-title">
+    <svg class="plate" viewBox="0 0 440 380" role="img" aria-labelledby="locator-title" aria-describedby="locator-desc">
+      <title id="locator-title">Philadelphia neighborhoods</title>
+      <desc id="locator-desc">The city extends from the southwest to the northeast. Ink lines mark neighborhood boundaries. Chestnut Hill, Tacony and Old City are labeled for orientation.</desc>
+      <defs>
+        <path id="locator-polygons" d={d} />
+        <pattern id="locator-relief" width="3" height="3" patternUnits="userSpaceOnUse">
+          <path d="M-1 1l2-2 M0 3l3-3 M2 4l2-2" fill="none" stroke="#514b42" stroke-width=".85" />
+        </pattern>
+        <pattern id="locator-grain" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="4" fill="#e9e2d0" />
+          <path d="M-1 3l2 2 M0 0l4 4 M3-1l2 2" fill="none" stroke="#9c9179" stroke-opacity=".42" stroke-width=".55" />
+        </pattern>
+      </defs>
+      <g stroke-linejoin="round">
+        <use href="#locator-polygons" transform="translate(3 4)" fill="url(#locator-relief)" stroke="url(#locator-relief)" stroke-width="4" />
+        <use href="#locator-polygons" fill="#39362e" stroke="#39362e" stroke-width="2.3" />
+        <use href="#locator-polygons" fill="url(#locator-grain)" stroke="#635e50" stroke-width=".72" />
+      </g>
+      <text class="plate-slug" x="14" y="22">Neighborhoods</text>
+      <text class="plate-name" x="12" y="55">Philadelphia</text>
+      {labels.map(({ label, point: [x, y], bend, end, y: baseline }) => (
+        <g class="callout">
+          <path d={`M${x.toFixed(1)},${y.toFixed(1)} L${bend},${baseline} H${end}`} fill="none" stroke="currentColor" stroke-width="1" />
+          <circle cx={x} cy={y} r="2.7" fill="currentColor" stroke="#faf6eb" stroke-width="1" />
+          <text x={Math.min(bend, end) + 2} y={baseline - 4}>{label}</text>
+        </g>
+      ))}
+      <g transform="translate(374 320)" aria-hidden="true">
+        <text class="north" text-anchor="middle" y="-28">N</text>
+        <circle r="12" fill="none" stroke="currentColor" stroke-width=".6" />
+        <path d="M-20 0h40 M0 12v8" fill="none" stroke="currentColor" stroke-width=".8" />
+        <path d="M0-22L5 7 0 4-5 7Z" fill="#faf6eb" stroke="currentColor" stroke-width="1" />
+        <path d="M0-22V4l-5 3Z" fill="currentColor" />
+      </g>
+    </svg>
+    <span class="cta" id="locator-cta">Explore the map
+      <svg viewBox="0 0 36 12" width="36" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h32m-6-5 6 5-6 5" /></svg>
+    </span>
+  </a>
+  <figcaption>Simplified boundaries: <a href="https://opendataphilly.org/datasets/philadelphia-neighborhoods/">Robert Cheetham / OpenDataPhilly</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY</a></figcaption>
+</figure>
+<style>
+  .philly-locator { display: block; width: min(100%, 21rem); min-width: 0; padding: 0; margin: 0; justify-self: center; border: 0; background: transparent; text-align: left; }
+  .philly-locator .plate-link { display: block; background: transparent; color: #34332a; text-decoration: none; }
+  .plate { display: block; width: 100%; height: auto; fill: currentColor; }
+  .plate-name { font: italic 36px Georgia, 'Times New Roman', serif; letter-spacing: -.045em; }
+  .plate-slug, .north { font: 700 11px/1 system-ui, sans-serif; letter-spacing: .16em; }
+  .plate-slug { text-transform: uppercase; }
+  .north { letter-spacing: 0; }
+  .callout text { font: italic 16px Georgia, 'Times New Roman', serif; paint-order: stroke; stroke: #faf6eb; stroke-width: 3px; stroke-linejoin: round; }
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-inline: 3.2%; min-height: 44px; padding-block: .5rem; border-top: 1px solid #a09a89; font: 600 1.05rem/1.2 Georgia, 'Times New Roman', serif; }
+  .plate-link:is(:hover, :focus-visible) .cta { text-decoration: underline; text-underline-offset: .2em; }
+  .plate-link:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+  .philly-locator figcaption { margin-block-start: .5rem; font: .75rem/1.5 system-ui, sans-serif; }
+  .philly-locator figcaption a { color: inherit; text-decoration: underline; }
+  @media (max-width: 700px) { .philly-locator { width: min(100%, 19rem); } }
+</style>

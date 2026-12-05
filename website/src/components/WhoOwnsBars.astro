@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  caption: string;
+  source: string;
+  rows: { label: string; value: number; detail?: string }[];
+}
+const { title, caption, source, rows } = Astro.props;
+const captionId = title.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
+---
+<figure class="percent-bars" aria-labelledby={captionId}>
+  <figcaption><h3 id={captionId}>{title}</h3><p>{caption}</p></figcaption>
+  <ul role="list">
+    {rows.map(({ label, value, detail }) => <li>
+      <div class="bar-label"><span>{label}</span><strong>{value.toFixed(1)}%</strong></div>
+      <div class="track" aria-hidden="true"><span style={`width:${value}%`}></span></div>
+      {detail && <p class="detail">{detail}</p>}
+    </li>)}
+  </ul>
+  <p class="chart-source">{source}</p>
+</figure>
+<style>
+  .percent-bars { display: block; min-width: 0; margin: 0; padding: .8rem 0; border: 0; border-block: 1px solid var(--rule); background: transparent; color: var(--ink); }
+  .percent-bars figcaption > h3 { margin: 0; font: 500 clamp(1.45rem,2.5vw,2rem)/1.14 Georgia,serif; }
+  .percent-bars figcaption > p, .bar-label, .detail, .chart-source { font-family: var(--reader-sans); }
+  .percent-bars figcaption > p { margin: .4rem 0 1rem; }
+  .percent-bars ul { list-style: none; padding: 0; margin: 0; }
+  .percent-bars li + li { margin-top: 1rem; }
+  .bar-label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1rem; }
+  .bar-label strong { font: 650 1.28em/1.15 var(--reader-sans); font-variant-numeric: lining-nums tabular-nums; }
+  .bar-label { font-size: .95rem; }
+  .track { margin-top: .25rem; height: .74rem; border-inline-end: 1px solid var(--rule); background: var(--well); }
+  .track > span { display: block; height: 100%; background: var(--reader-accent); }
+  .chart-source { padding-top: .8rem; margin-bottom: 0; border-top: 1px solid var(--rule); color: var(--quiet); font-size: .88rem; }
+  .detail { margin: .25rem 0 0; font-size: .875em; }
+</style>

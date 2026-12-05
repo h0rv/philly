@@ -1,0 +1,56 @@
+{
+  "publication": "How often the review could name a lender",
+  "unit": "Recorded company mortgage documents on residential property. The short hold comparison counts purchases instead of mortgage documents.",
+  "name_review": {
+    "documents": 40323,
+    "retained": 17817,
+    "added": 2057,
+    "named_after_review": 19874,
+    "not_named_after_review": 20449
+  },
+  "document_disposition": [
+    {
+      "bucket": "named in successor clause only",
+      "documents": 548
+    },
+    {
+      "bucket": "new named",
+      "documents": 2057
+    },
+    {
+      "bucket": "other not attributed",
+      "documents": 18866
+    },
+    {
+      "bucket": "retained named",
+      "documents": 17817
+    },
+    {
+      "bucket": "type without identity",
+      "documents": 1035
+    }
+  ],
+  "short_hold_purchases_by_permit_result": [
+    {
+      "permit_result": "matched issuance",
+      "short_hold_purchases": 219,
+      "company_purchases_with_complete_window": 180,
+      "purchases_with_strict_mortgage_link": 55,
+      "strict_links_with_named_lender": 12
+    },
+    {
+      "permit_result": "no matched record",
+      "short_hold_purchases": 1870,
+      "company_purchases_with_complete_window": 1252,
+      "purchases_with_strict_mortgage_link": 370,
+      "strict_links_with_named_lender": 78
+    },
+    {
+      "permit_result": "uncertain coverage or order",
+      "short_hold_purchases": 4,
+      "company_purchases_with_complete_window": 4,
+      "purchases_with_strict_mortgage_link": 1,
+      "strict_links_with_named_lender": 1
+    }
+  ]
+}

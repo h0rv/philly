@@ -1,0 +1,7 @@
+# Transfers of mortgage rights after recording
+
+Public method extract. Philadelphia recorded 161 mortgage assignments from Kiavi Funding or its documented former name to reviewed organizations from January 2018 through October 16, 2026. Of those, 49 named an LHOME Mortgage Trust series. Separately, 189 assignments named Commercial Lender LLC as the transferring party and Toorak Capital Partners LLC as the recipient. An assignment concerns mortgage rights, not ownership of the property.
+
+We selected eight mortgage companies and two funds from the original lender study. We checked whole party names and their roles on [mortgage assignment recordings](https://opendataphilly.org/datasets/real-estate-transfers/). A nominee was not a second lender. We distinguished a trustee from the trust and did not supply a trust name where none appeared. The 2,380 reviewed assignments were citywide. The separate pool of 5,279 original mortgages covered only verified residential collateral and company borrowers. Dividing one count by the other would not give an assignment rate.
+
+Of Kiavi's 1,642 original mortgages, 157 shared verified collateral with a later reviewed assignment. Only 118 remained when we required just one possible earlier mortgage from that lender in the available history. Across all ten lenders, no shared loan identifier or reference to an original recording confirmed any specific loan transfer. Shared collateral alone cannot establish the original funding source, amount transferred or current holder.

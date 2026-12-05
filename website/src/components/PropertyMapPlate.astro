@@ -1,0 +1,125 @@
+---
+import { studyPath } from '../lib/property-reader.mjs';
+
+interface Props {
+  showInterests?: boolean;
+}
+const { showInterests = true } = Astro.props;
+const figures = `${studyPath}methodology/figures/`;
+const housing = `${figures}money-tracts.svg`;
+const interests = `${figures}money-platforms.svg`;
+const tables = `${studyPath}money-in-motion/tables/`;
+---
+<div class="property-map-plate">
+  <figure class="housing-plate">
+    <figcaption>
+      <span class="eyebrow">Philadelphia by census tract</span>
+      <h3 class="plate-title">Where falling homeownership, rising rents and company buying overlapped</h3>
+      <p>We ranked 87 tracts where the estimated share of households that owned their homes fell. In those tracts, median rent rose after inflation and assessments rose on the same set of homes.</p>
+    </figcaption>
+    <div class="housing-sheet">
+      <div class="housing-map-crop"><img src={housing} width="330" height="360" loading="lazy" decoding="async"
+        alt="The dark blue tracts include parts of Southwest Schuylkill, Carroll Park and Brewerytown." /></div>
+    </div>
+    <div class="housing-notes">
+      <div class="key" role="group" aria-label="Housing map key">
+        <p><i class="selected" aria-hidden="true"></i>15 highest ranked tracts</p>
+        <p><i class="ranked" aria-hidden="true"></i>Other ranked tracts</p>
+        <p><i class="unranked" aria-hidden="true"></i>Not ranked</p>
+      </div>
+      <p>We left tracts unranked if they lacked comparable records or did not show all of these changes.</p>
+      <p>This map includes company buying. The purchase comparison above used housing changes alone. The records do not tell us whether a purchase caused anyone to move.</p>
+      <details id="tract-check" class="check-note"><summary>How we checked the tract lists</summary>
+        <p>We ranked the same eligible tracts both ways. The two lists share 11 tracts.</p>
+      </details>
+      <div class="map-links">
+        <a href={housing}>Open the full housing map</a>
+        <a href={`${tables}motion-tracts.csv`}>Read the tract table (CSV)</a>
+      </div>
+    </div>
+    <p class="credit">Sources: Census Bureau household surveys for 2015 to 2019 and 2020 to 2024. Philadelphia property records include assessments for tax years 2015 to 2027.</p>
+  </figure>
+
+  {showInterests && <details class="interest-fold">
+    <summary>Where deeds and filings document company interests</summary>
+    <figure class="interest-plate">
+      <figcaption>Each map counts assessment accounts by census tract. The records establish a different link in each case.</figcaption>
+      <div class="interest-pair">
+        <div>
+          <strong class="panel-title">Direct title</strong>
+          <div class="panel-map"><img src={interests} width="638" height="328" loading="lazy" decoding="async"
+            alt="Philadelphia tracts with accounts titled directly to RAD Diversified REIT Inc." /></div>
+          <p>RAD Diversified REIT Inc held direct title to 131 accounts in 60 tracts.</p>
+        </div>
+        <div>
+          <strong class="panel-title">Shared member</strong>
+          <div class="panel-map right"><img src={interests} width="638" height="328" loading="lazy" decoding="async"
+            alt="Philadelphia tracts with accounts held by numbered companies whose filings named a shared member." /></div>
+          <p>Seven numbered SFR3 LLCs held 105 accounts in 55 tracts. Their filings named a common member but did not establish a parent company.</p>
+        </div>
+      </div>
+      <div class="key interest-key" role="group" aria-label="Documented accounts per tract">
+        <p><i class="no-record" aria-hidden="true"></i>No record meeting the test</p>
+        <p><i class="few" aria-hidden="true"></i>1 to 2 accounts</p>
+        <p><i class="some" aria-hidden="true"></i>3 to 5 accounts</p>
+        <p><i class="many" aria-hidden="true"></i>6 or more accounts</p>
+      </div>
+      <p>White means we did not verify an account in that tract for that map. Other holdings may exist.</p>
+      <div class="map-links">
+        <a href={interests}>Open the full company maps</a>
+        <a href={`${tables}motion-origins-platform-tracts.csv`}>Read the account counts by tract (CSV)</a>
+      </div>
+      <p class="credit">Sources: Philadelphia deeds recorded through October 16, 2026, the December 2, 2026 assessment roll and signed Kentucky company filings.</p>
+    </figure>
+  </details>}
+</div>
+
+<style>
+  .property-map-plate { container-type: inline-size; margin-block: 2rem; }
+  .housing-plate, .interest-plate {
+    display: block; background: transparent; color: inherit; padding: 0; margin: 0;
+    border: 0; font: 1rem/1.5 system-ui, sans-serif;
+  }
+  .housing-plate { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: .8rem; border-top: 3px double currentColor; }
+  .housing-plate .credit { grid-column: 1 / -1; }
+  .eyebrow { display: block; font: 650 .72rem/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .plate-title { display: block; margin: .4rem 0; font: 500 clamp(1.5rem, 3.3cqi, 2.15rem)/1.12 Georgia, serif; text-wrap: balance; }
+  .property-map-plate p { margin: .65em 0 0; }
+  /* The archived SVGs have transparent backgrounds and dark labels. Keep the map paper light in both themes. */
+  .housing-sheet, .panel-map { background: #fff; color-scheme: light; border: 1px solid #b5bdbc; }
+  .housing-sheet { display: grid; align-items: center; background: #f0f3ef; padding: .75rem; }
+  /* The sealed SVG viewBox starts at y=-8. All tracts end before y=278;
+     its small printed key starts at y=292. Use our readable HTML key instead. */
+  .housing-map-crop { width: min(100%, 30rem); aspect-ratio: 330 / 298; overflow: hidden; margin: auto; }
+  .housing-sheet img { display: block; width: 100%; height: auto; }
+  .housing-notes { min-width: 0; }
+  .key { display: grid; gap: .3rem; font-size: .94rem; }
+  .key p { display: flex; align-items: baseline; gap: .55rem; margin: 0; }
+  .key i { width: .95em; height: .95em; flex: none; align-self: start; margin-top: .25em; border: 1px solid #617075; }
+  .selected { background: #005a79; } .ranked { background: #c6e0e5; }
+  .unranked { background: repeating-linear-gradient(135deg, #fafafa 0 3px, #777 3px 4px); }
+  .no-record { background: #fbfbfb; } .few { background: #d0e7ef; }
+  .some { background: #78a9ba; } .many { background: #11536e; }
+  .map-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.1rem; margin-top: .8rem; font-size: .9rem; }
+  .property-map-plate .credit { margin: 0; padding: .7rem 0; border-top: 1px solid var(--rule); font-size: .85rem; }
+  .interest-fold { border-block: 1px solid var(--rule); padding-block: .7rem; }
+  .interest-fold summary { cursor: pointer; font: 600 1rem/1.5 system-ui, sans-serif; }
+  .property-map-plate :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .interest-plate { padding-top: .9rem; }
+  .interest-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; margin-block: 1rem; }
+  .panel-title { display: block; font: 600 1.15rem/1.5 Georgia, serif; margin-bottom: .3rem; }
+  /* Present each half of the same sealed diptych at reading size. Its 638 by 328 viewBox
+     has labels above and a key below the maps. Supply both as HTML outside the crop. */
+  .panel-map { position: relative; overflow: hidden; aspect-ratio: 319 / 280; }
+  .panel-map img { position: absolute; left: 0; top: 0; display: block; width: 200%; max-width: none; height: auto; transform: translateY(calc(-30 / 328 * 100%)); }
+  .panel-map.right img { left: auto; right: 0; }
+  .interest-key { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  .interest-plate .credit { margin-top: 1rem; }
+  @container (min-width: 38rem) {
+    .housing-plate { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); grid-template-rows: 1fr 1fr auto; column-gap: clamp(1.5rem, 4cqi, 3rem); }
+    .housing-sheet { grid-column: 1; grid-row: 1 / 3; }
+    .housing-plate figcaption { grid-column: 2; align-self: end; }
+    .housing-plate .housing-notes { grid-column: 2; }
+  }
+  @media (forced-colors: active) { .key i { forced-color-adjust: none; } }
+</style>

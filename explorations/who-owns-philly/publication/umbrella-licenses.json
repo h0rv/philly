@@ -1,0 +1,33 @@
+{
+  "publication": "Shared commercial activity licenses on rental records",
+  "unit": "Rental licenses and distinct assessment accounts in the 2026 review. A shared registration does not establish a parent company or a common owner.",
+  "rental_license_counts": {
+    "rental_licenses": 292523,
+    "labeled_active": 96916,
+    "checked_active": 94596,
+    "matched_to_current_assessment_account": 94445
+  },
+  "screened_accounts": 2496,
+  "pa_filings_for_screened_accounts": 1593,
+  "commercial_registrations_spanning_multiple_deed_holders": [
+    {
+      "stage": "deed labels only",
+      "registrations_checked": 3565,
+      "shared_registrations": 194,
+      "accounts_with_shared_registrations": 1078
+    },
+    {
+      "stage": "both issue dates and PA filing",
+      "registrations_checked": 1579,
+      "shared_registrations": 9,
+      "accounts_with_shared_registrations": 42
+    },
+    {
+      "stage": "also OPA mail and PA office",
+      "registrations_checked": 177,
+      "shared_registrations": 0,
+      "accounts_with_shared_registrations": 0
+    }
+  ],
+  "new_parent_or_equity_findings": 0
+}

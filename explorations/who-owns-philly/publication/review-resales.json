@@ -1,0 +1,148 @@
+{
+  "publication": "Public requests and citations after a short hold resale",
+  "unit": "Pairs of purchase and resale deeds no more than 365 days apart. The follow-up counts refer to days after resale, excluding recording day. A request or citation is not proof of a defect. No matched permit is not proof of unpermitted work.",
+  "by_permit_result": [
+    {
+      "permit_result": "matched issuance",
+      "sale_pairs": 219,
+      "distinct_properties": 219
+    },
+    {
+      "permit_result": "no matched record",
+      "sale_pairs": 1870,
+      "distinct_properties": 1832
+    },
+    {
+      "permit_result": "uncertain coverage or order",
+      "sale_pairs": 4,
+      "distinct_properties": 4
+    }
+  ],
+  "observed_followup": [
+    {
+      "source": "311",
+      "permit_result": "matched issuance",
+      "followup_days": 365,
+      "fully_observed_resales": 19,
+      "recorded_events": 0,
+      "resales_with_any_event": 0
+    },
+    {
+      "source": "311",
+      "permit_result": "no matched record",
+      "followup_days": 365,
+      "fully_observed_resales": 188,
+      "recorded_events": 7,
+      "resales_with_any_event": 6
+    },
+    {
+      "source": "311",
+      "permit_result": "matched issuance",
+      "followup_days": 180,
+      "fully_observed_resales": 29,
+      "recorded_events": 0,
+      "resales_with_any_event": 0
+    },
+    {
+      "source": "311",
+      "permit_result": "no matched record",
+      "followup_days": 180,
+      "fully_observed_resales": 305,
+      "recorded_events": 5,
+      "resales_with_any_event": 5
+    },
+    {
+      "source": "311",
+      "permit_result": "matched issuance",
+      "followup_days": 90,
+      "fully_observed_resales": 37,
+      "recorded_events": 0,
+      "resales_with_any_event": 0
+    },
+    {
+      "source": "311",
+      "permit_result": "no matched record",
+      "followup_days": 90,
+      "fully_observed_resales": 357,
+      "recorded_events": 1,
+      "resales_with_any_event": 1
+    },
+    {
+      "source": "citations",
+      "permit_result": "matched issuance",
+      "followup_days": 365,
+      "fully_observed_resales": 21,
+      "recorded_events": 2,
+      "resales_with_any_event": 2
+    },
+    {
+      "source": "citations",
+      "permit_result": "no matched record",
+      "followup_days": 365,
+      "fully_observed_resales": 234,
+      "recorded_events": 56,
+      "resales_with_any_event": 16
+    },
+    {
+      "source": "citations",
+      "permit_result": "matched issuance",
+      "followup_days": 180,
+      "fully_observed_resales": 37,
+      "recorded_events": 1,
+      "resales_with_any_event": 1
+    },
+    {
+      "source": "citations",
+      "permit_result": "no matched record",
+      "followup_days": 180,
+      "fully_observed_resales": 345,
+      "recorded_events": 35,
+      "resales_with_any_event": 14
+    },
+    {
+      "source": "citations",
+      "permit_result": "matched issuance",
+      "followup_days": 90,
+      "fully_observed_resales": 43,
+      "recorded_events": 1,
+      "resales_with_any_event": 1
+    },
+    {
+      "source": "citations",
+      "permit_result": "no matched record",
+      "followup_days": 90,
+      "fully_observed_resales": 407,
+      "recorded_events": 24,
+      "resales_with_any_event": 9
+    }
+  ],
+  "one_year_comparison": {
+    "measure": "Difference in the percentage of resales with any event, no permit match minus matched issuance. Each property contributes its first eligible resale. Small groups leave wide intervals.",
+    "results": [
+      {
+        "source": "311",
+        "matched_resales": 19,
+        "matched_any": 0,
+        "no_match_resales": 188,
+        "no_match_any": 6,
+        "risk_difference_percentage_points": 3.19,
+        "newcombe_95pct_interval_points": [
+          -13.71,
+          6.79
+        ]
+      },
+      {
+        "source": "citations",
+        "matched_resales": 21,
+        "matched_any": 2,
+        "no_match_resales": 234,
+        "no_match_any": 16,
+        "risk_difference_percentage_points": -2.69,
+        "newcombe_95pct_interval_points": [
+          -22.25,
+          5.25
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+/* The property feature uses the paper, ink and rust palette of the original
+   Philadelphia parcel atlas. Keep this print layout off the rest of the site. */
+body:has(main.property-reader) {
+  color-scheme: light;
+  --paper: #fbfaf5;
+  --ink: #172f2b;
+  --quiet: #405852;
+  --rule: #bdc8ba;
+  --well: #dde5da;
+  --reader-accent: #195a4b;
+  --reader-panel: #fffef8;
+  --reader-rust: #98411e;
+  --reader-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--paper);
+}
+main.property-reader, body:has(.property-reader) > footer {
+  width: min(76rem, calc(100% - clamp(2rem, 6vw, 6rem)));
+}
+main.property-reader {
+  padding-block: .75rem 1.5rem; color: var(--ink);
+  font: 1.04rem/1.55 var(--reader-sans);
+  overflow-wrap: break-word;
+}
+.property-reader :is(h1,h2,h3,h4) { text-wrap: balance; }
+.property-reader h1, .property-reader h2, .property-reader h3 { font-family: Georgia, 'Times New Roman', serif; color: var(--ink); }
+.property-reader h2 { font-size: clamp(1.9rem, 3.45vw, 3.1rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 500; margin: 0 0 .4em; }
+.property-reader h3 { font-size: clamp(1.35rem, 2.3vw, 1.78rem); line-height: 1.16; letter-spacing: -.025em; font-weight: 500; margin: 0 0 .42em; }
+.property-reader p { margin-block: .6em; }
+.property-reader a { color: var(--reader-accent); }
+.property-reader a:hover { color: var(--reader-rust); }
+.property-reader :where(a, summary, button, select, [tabindex]):focus-visible { outline: 3px solid var(--reader-rust); outline-offset: 3px; }
+.property-reader [id] { scroll-margin-block-start: 1rem; }
+.property-reader .eyebrow, .property-reader .desk {
+  display: block; color: var(--reader-rust); font: 740 .74rem/1.45 var(--reader-sans);
+  text-transform: uppercase; letter-spacing: .15em; margin: 0 0 .65rem;
+}
+.nameplate { display: flex; gap: 1.1rem; align-items: center; padding: .75rem 0; border-top: 5px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.nameplate .nameplate-brand { color: var(--ink); font: bold 1.55rem/1 Georgia,serif; letter-spacing: -.055em; text-decoration: none; }
+.nameplate .nameplate-brand:hover { text-decoration: underline; }
+.nameplate .desk { margin: 0; border-inline-start: 1px solid var(--ink); padding-inline-start: 1.1rem; }
+.reader-crumbs { align-items: baseline; gap: .55rem; margin-inline-start: auto; color: var(--quiet); }
+.reader-crumbs, .reader-topics, .back-top { font: 550 .88rem/1.45 var(--reader-sans); }
+.reader-topics { display: flex; gap: .15rem clamp(.85rem, 2.7vw, 2.5rem); padding: .45rem 0; border-bottom: 3px double var(--ink); }
+.reader-topics a { padding: .35rem 0; text-decoration: none; }
+.reader-topics a:hover, .reader-topics a:focus-visible { text-decoration: underline; }
+.reader-bookmarks:not(:has(:target)), .reader-bookmarks a:not(:target) { display: none; }
+.reader-bookmarks a:target { display: inline-block; padding: 1rem 0; }
+.feature > section, .property-reader .ownership-spread, #neighborhood-maps {
+  border: 0; border-top: 2px solid var(--ink); padding-top: clamp(1.1rem, 2vw, 1.65rem);
+  margin: clamp(2rem, 4vw, 3.25rem) 0 0;
+}
+.feature > #ownership { border: none; padding: 0; margin: 0; }
+.front-page { display: grid; align-items: center; grid-template-columns: minmax(0,2.15fr) minmax(0,1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.25rem, 2.5vw, 1.9rem) 0 0; }
+.front-page h1 { font: 500 clamp(3.2rem, 5.8vw, 5.1rem)/1 Georgia,serif; letter-spacing: -.054em; margin: .14em 0 .25em; }
+.front-page .short-answer { font: 680 .81rem/1.5 var(--reader-sans); letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .4rem; }
+.property-reader .lede { font-size: clamp(1.04rem,1.3vw,1.15rem); line-height: 1.52; max-width: 63ch; }
+.takeaways { list-style: none; margin: .35rem 0 0; padding: 0; }
+.takeaways li { display: grid; grid-template-columns: 7.6rem minmax(0,1fr); gap: 1rem; align-items: baseline; border-top: 1px solid var(--rule); padding: .58rem 0; }
+.takeaways li:last-child { border-bottom: 1px solid var(--rule); }
+.takeaways li > a { font: 600 1.02rem/1.23 Georgia, serif; text-decoration: none; }
+.takeaways li > a:is(:hover,:focus-visible) { text-decoration: underline; }
+.property-reader .takeaways p { margin: 0; font: 1rem/1.44 var(--reader-sans); }
+.takeaways strong { font-weight: 670; }
+.property-reader .check-note { border-top: 1px solid var(--rule); margin-top: .85rem; padding-top: .55rem; font-size: .94rem; }
+.check-note summary { font-weight: 600; }
+.law-note { border-inline-start: 3px solid var(--reader-accent); padding-inline-start: 1.1rem; margin-top: 1.25rem; max-width: 70ch; }
+.record-intro { max-width: 73ch; }
+.property-reader .ownership-spread { margin-top: clamp(1.5rem, 2.5vw, 2.25rem); }
+.ownership-spread .percent-bars { border: 0; padding-top: 0; }
+.ownership-spread, .resident-spread, .buying-spread, .dispatch-columns, .reader-endmatter { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(1.5rem,4vw,4rem); align-items: start; }
+.ownership-spread { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
+.ownership-spread .measure-notes { max-width: 54ch; padding-left: clamp(1rem,2.5vw,2.1rem); border-left: 1px solid var(--rule); }
+.measure-notes h2 { font-size: clamp(1.45rem,2.4vw,2.1rem); }
+.chapter-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0 clamp(2rem, 4vw, 4rem); align-items: start; margin-bottom: 1.35rem; }
+.chapter-head .eyebrow { grid-column: 1/-1; }
+.chapter-head > .lede { margin-top: 0; }
+.buying-spread { gap: 1rem clamp(1.5rem,4vw,3.5rem); }
+.buying-spread p[data-fact] { margin-top: .25rem; }
+.dispatch-columns { margin-block: 2.6rem; }
+.dispatch-columns section { padding: .9rem 0 0; margin: 0; border: 0; border-top: 1px solid var(--ink); }
+.resident-spread { align-items: start; }
+.resident-spread > section { margin: 0; border: 0; padding: 0; }
+.followup-notes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem clamp(1.5rem,4vw,4rem); margin: 1.6rem 0 2rem; }
+.followup-notes p { max-width: 58ch; }
+.field-note { max-width: 39ch; border-left: 3px solid var(--reader-rust); padding-inline-start: 1.25rem; }
+.claims, .record-limits { display: grid; gap: 0 clamp(1.5rem,4vw,3.5rem); grid-template-columns: repeat(2,minmax(0,1fr)); }
+.property-reader dl dt { font-family: var(--reader-sans); font-size: .98rem; }
+.reader-endmatter { border-block: 3px double var(--ink); padding: 1.4rem 0; margin-top: clamp(2.5rem, 5vw, 4.5rem); font-size: 1rem; }
+.reader-endmatter h2 { font-size: 1.85rem; letter-spacing: -.035em; }
+.reader-help, .reader-trust { min-width: 0; }
+.reader-help ul, .reader-trust ul { padding-inline-start: 1.2rem; }
+.reader-help li + li, .reader-trust li + li { margin-top: .3rem; }
+.source-dates { font: .92rem/1.5 var(--reader-sans); font-variant-numeric: tabular-nums; }
+.property-reader details { min-width: 0; }
+.property-reader summary { cursor:pointer; color: var(--reader-accent); }
+.reader-methods { padding-block: .8rem; border-bottom: 1px solid var(--rule); font: 1rem/1.6 var(--reader-sans); }
+.reader-methods > summary { font: 550 clamp(1.35rem,3vw,2rem)/1.4 Georgia,serif; }
+.reader-methods > p { max-width: 70ch; }
+.reader-methods > details { border-top: 1px solid var(--rule); padding: .6rem 0; }
+.reader-methods :is(code,pre) { font-family: ui-monospace,monospace; font-size: .88em; overflow-wrap: anywhere; }
+.reader-methods pre { padding: .8rem; background: var(--well); }
+.reader-methods h2 { font: 600 1.25rem/1.3 Georgia,serif; letter-spacing: normal; }
+.property-reader .back-top { text-align: right; margin-block: 1rem; }
+@media (max-width: 740px) {
+  .front-page { grid-template-columns: 1fr; gap: 1.2rem; }
+  .followup-notes { grid-template-columns: 1fr; }
+  .takeaways li { display: block; padding-block: .55rem; }
+  .takeaways li > a { display: inline; margin-right: .4em; }
+  .takeaways li > a::after { content: ':' / ''; }
+  .property-reader .takeaways p { display: inline; }
+  .front-page h1 { font-size: clamp(2.7rem,10.6vw,4.4rem); }
+  .ownership-spread .measure-notes { border: 0; padding: 0; }
+  .chapter-head { display: block; }
+  .ownership-spread, .buying-spread, .resident-spread, .dispatch-columns, .reader-endmatter { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .buying-spread { grid-template-rows: auto; }
+  .buying-spread figure { grid-row: auto; }
+  .claims, .record-limits { grid-template-columns: minmax(0,1fr); }
+  .field-note { margin-block: .75rem; max-width: none; }
+  .reader-trust { border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .reader-topics { gap: .05rem 1.25rem; }
+}
+@media (max-width: 520px) {
+  .nameplate { gap: .5rem; padding-block: .55rem; }
+  .nameplate .desk { display: none; }
+  .reader-crumbs { margin-left: auto; font-size: .75rem; }
+  .reader-topics { font-size: .82rem; padding-block: .25rem; row-gap: 0; }
+}
+@media print {
+  .reader-topics, .reader-crumbs, .back-top, body > footer { display:none; }
+  main.property-reader { width: 100%; padding: 0; }
+  .property-reader figure, .property-reader dl > div { break-inside: avoid; }
+}

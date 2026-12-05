@@ -1,0 +1,19 @@
+assessment_mail_destination,philadelphia_city_boundary,pennsylvania_state_boundary,private_assessment_accounts,of_these_checked_licensed_housing_accounts
+CA,outside,outside,1724,574
+DE,outside,outside,2192,684
+FL,outside,outside,1753,452
+Outside the US,outside,outside,13,7
+MD,outside,outside,942,304
+NJ,outside,outside,14030,5492
+NY,outside,outside,9834,4576
+Other US,outside,outside,6267,2257
+PA collar: Bucks,outside,inside,9776,4316
+PA collar: Chester,outside,inside,1854,825
+PA collar: Delaware,outside,inside,6292,1973
+PA collar: Montgomery,outside,inside,14818,6071
+PA collar: multiple collar counties,outside,inside,6495,2295
+PA county unclear,unknown,inside,24184,3905
+Philadelphia,inside,inside,454232,50610
+Rest of PA,outside,inside,2280,752
+TX,outside,outside,748,167
+Unresolved,unknown,unknown,5314,982

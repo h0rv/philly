@@ -1,0 +1,30 @@
+{
+  "publication": "Local mortgage documents and national lending by sector",
+  "unit": "Eight lenders appeared among the top six in Philadelphia before or after the name review. Local counts are mortgage documents from 2018 through partial 2026. National counts are reported originations in 2023, not the same loans. An exempt business purpose is unknown, not negative.",
+  "selected_lenders_by_sector": [
+    {
+      "sector": "FDIC bank",
+      "philadelphia_mortgage_documents_after_review": 1803,
+      "nationwide_originations_2023": 3362,
+      "both_business_purpose_and_investment_occupancy": 99,
+      "exempt_business_purpose": 52,
+      "selected_institutions": 3
+    },
+    {
+      "sector": "HMDA nonbank mortgage company",
+      "philadelphia_mortgage_documents_after_review": 4162,
+      "nationwide_originations_2023": 23844,
+      "both_business_purpose_and_investment_occupancy": 23844,
+      "exempt_business_purpose": 0,
+      "selected_institutions": 4
+    },
+    {
+      "sector": "NCUA credit union",
+      "philadelphia_mortgage_documents_after_review": 1187,
+      "nationwide_originations_2023": 1090,
+      "both_business_purpose_and_investment_occupancy": 212,
+      "exempt_business_purpose": 0,
+      "selected_institutions": 1
+    }
+  ]
+}

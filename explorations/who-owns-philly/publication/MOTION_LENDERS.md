@@ -1,0 +1,7 @@
+# Who appeared as lender on company mortgages?
+
+Public method extract. In the original ranking, Kiavi Funding, including its documented former name, appeared on 1,642 mortgage documents covering 1,538 distinct sites. Philadelphia Federal Credit Union appeared on fewer documents (1,187) but more sites (1,707). We could identify and classify one institution on 17,817 of 40,323 qualifying documents (44.2%). The ranks cover that identified group only.
+
+We checked ordinary mortgages in the [Philadelphia transfer index](https://opendataphilly.org/datasets/real-estate-transfers/) from January 2, 2018 through October 16, 2026. Every listed property had to match a residential assessment account, street and unit. Every borrower had to have a clear company name on the document. We counted each document once, including mortgages covering several properties. A site is a distinct verified street location, not a dwelling unit.
+
+We compared complete mortgagee names with bank, credit union, mortgage reporter and licensing records. To identify a private debt fund, we required both a fund name and a reported debt strategy in an adviser filing. Only four documents met that test. None met the separate test for a hard money lender. A name, an unidentified institution or a shared recording day cannot establish a lending strategy. The recorded mortgagee is not necessarily the ultimate source of the money. We did not estimate loan principal, balances or ownership from these records.

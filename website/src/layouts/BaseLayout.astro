@@ -1,8 +1,16 @@
 ---
 import '../styles/base.css';
 import Wordmark from '../components/Wordmark.astro';
-const { title = 'Philly — Philadelphia open data', description = 'Philadelphia open data for your terminal, Python notebooks, and AI tools.' } = Astro.props;
+import { readerTitle, readerDescription, readerRoute, studyPath } from '../lib/property-reader.mjs';
+const route = readerRoute(Astro.url.pathname);
+const title = route ? readerTitle : Astro.props.title ?? 'Philly — Philadelphia open data';
+const description = route ? readerDescription : Astro.props.description ?? 'Philadelphia open data for your terminal, Python notebooks, and AI tools.';
+const redirect = route?.slug ? `${studyPath}#${route.id}` : undefined;
 const base = import.meta.env.BASE_URL;
+const origin = Astro.site ?? Astro.url;
+const canonical = new URL(route ? studyPath : Astro.url.pathname, origin);
+const image = new URL(route ? `${base}who-owns-philly.png` : `${base}philly.svg`, origin);
+const imageAlt = 'Who owns Philly? A Philadelphia property records guide to owners, buyers and lenders.';
 ---
 <!doctype html>
 <html lang="en">
@@ -11,14 +19,42 @@ const base = import.meta.env.BASE_URL;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <meta property="og:image" content={new URL(`${base}philly.svg`, Astro.site ?? Astro.url).href} />
+    {redirect && <>
+      <script is:inline data-dest={redirect} data-legacy={route.slug}>
+        const dest = new URL(document.currentScript.dataset.dest, location.origin);
+        const hash = location.hash.slice(1);
+        const inMethods = document.currentScript.dataset.legacy === 'methodology/';
+        if (hash === 'sources' && document.currentScript.dataset.legacy === 'capital-pipelines/') dest.hash = 'company-records';
+        else if (inMethods && hash === 'record-checks') dest.hash = 'resale-methods';
+        else if (['financing','record-checks','myths','record-limits','neighborhood-maps','company-records','holdings','conditions','purchases','reproduce'].includes(hash)) dest.hash = hash;
+        const layer = new URLSearchParams(location.search).get('map');
+        if (dest.hash === '#neighborhood-maps' && ['rentals','mail','pressure','filings'].includes(layer)) dest.searchParams.set('map', layer);
+        // This static page shares a stylesheet with its destination. Let it finish
+        // loading before leaving so the browser can reuse it on the story.
+        addEventListener('load', () => location.replace(dest.href), { once: true });
+      </script>
+      <noscript><meta http-equiv="refresh" content={`0;url=${redirect}`} /></noscript>
+    </>}
+    <meta property="og:image" content={image.href} />
+    {route && <>
+      <link rel="canonical" href={canonical.href} />
+      <meta property="og:type" content="article" />
+      <meta property="og:site_name" content="Philly" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical.href} />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:alt" content={imageAlt} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image:alt" content={imageAlt} />
+    </>}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>
     <a href="#main">Skip to content</a>
-    <main id="main">
-      {Astro.url.pathname !== base && <a href={base} aria-label="Philly home"><Wordmark /></a>}
-      <slot />
+    <main id="main" tabindex="-1" class:list={[route && 'property-reader']}>
+      {!route && Astro.url.pathname !== base && <a href={base} aria-label="Philly home"><Wordmark /></a>}
+      {redirect ? <section><h1>Who owns Philly?</h1><p><a href={redirect}>Continue to {route.label.toLowerCase()} in the full story</a>.</p></section> : <slot />}
     </main>
     <footer>
       <p>Catalog: <a href="https://opendataphilly.org/">OpenDataPhilly</a> · Data: individual publishers.</p>

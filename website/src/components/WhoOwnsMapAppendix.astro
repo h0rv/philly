@@ -1,0 +1,49 @@
+---
+import { propertyMap } from '../../config/explorations.mjs';
+import { studyPath } from '../lib/property-reader.mjs';
+import '../styles/property-atlas.css';
+
+const receipt = studyPath + propertyMap.output;
+---
+<details id="neighborhood-maps" open>
+  <summary>Philadelphia atlas</summary>
+  <div data-map-atlas>
+    <div class="atlas-intro">
+    <div data-topic="rentals">
+      <h3>Where are out-of-city mailing addresses more common for rentals?</h3>
+      <p>Darker neighborhoods have a higher share of licensed rental accounts with an out-of-city mailing address. Mail shows where the tax bill goes, not where the owner lives.</p>
+    </div>
+    <div data-topic="mail">
+      <h3>Most private property accounts have a Philadelphia mailing address</h3>
+      <p>The map shows the neighborhood of the property, not the mailbox. A tax mailing address does not establish where the owner lives, who occupies the property or anyone's citizenship.</p>
+    </div>
+    <div data-topic="pressure">
+      <h3>University City ranked first among 124 neighborhoods in the housing pressure comparison</h3>
+      <p>The comparison used residential tax mail outside the city, growth in assessments, household income and renter share. It did not measure displacement or use court filings.</p>
+    </div>
+    <div data-topic="filings">
+      <h3>Of 12,657 eviction filings, 11,786 could be placed in a census tract</h3>
+      <p>These filings cover November 2025 through October 2026. A filing is not a completed eviction or a count of distinct households. Tract rates do not tell us the rate for a neighborhood, building or landlord.</p>
+    </div>
+    <div data-map-picker></div>
+    </div>
+    <p data-map-status aria-live="polite"></p>
+    <div data-map-view></div>
+    <p>An unavailable value is not zero. <a data-map-receipt href={receipt}>Read the public map data (JSON)</a>. This aggregate extract leaves out individual records and assessed dollars by mail destination.</p>
+    <details>
+      <summary>Boundary and filing credits</summary>
+      <p>The neighborhood outlines are simplified from <a href="https://opendataphilly.org/datasets/philadelphia-neighborhoods/">Philadelphia Neighborhoods</a> by Robert Cheetham, published by OpenDataPhilly under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. They are not legally defined neighborhoods. The 2020 census tract boundaries are from the City of Philadelphia.</p>
+      <p>Jonathan Pyle at Philadelphia Legal Assistance collected the Philadelphia filing data. The source is Peter Hepburn, Adam Chapnik, Danny Grubbs-Donovan, Jacob Haas, Grace Hartley, Olivia Jin, Sarah Johnson, Renee Louis, Jasmine Rangel, Salar Safarkhani, and Matthew Desmond. <a href="https://evictionlab.org/eviction-tracking/philadelphia-pa/">Eviction Tracking System: Version 4.0</a>. Princeton: Princeton University, 2026.</p>
+    </details>
+    <noscript>Enable JavaScript to choose a measure and inspect an area on the map.</noscript>
+  </div>
+</details>
+<script>
+  import { prepareExplorer } from '../lib/neighborhood-explorer.js';
+  const appendix = document.querySelector<HTMLDetailsElement>('#neighborhood-maps');
+  if (appendix) prepareExplorer(appendix);
+</script>
+<style>
+  #neighborhood-maps > summary { cursor: pointer; min-height: 44px; padding-block: .65rem; font-weight: 600; }
+  [data-map-status]:empty { display: none; }
+</style>

@@ -1,0 +1,7 @@
+# Where tax mail went and which company titles we could verify
+
+Public method extract. Of 562,748 private Philadelphia assessment accounts, 79,018 (14.04%) had a supported mailing destination outside the city. They accounted for 22.66% of known 2027 assessed value. Among 86,242 private residential accounts with a checked dwelling license, 30,745 (35.6%) had outside mail, representing 41.49% of known value in that group. The licensed accounts are part of the citywide count.
+
+We checked the December 2026 roll against postal references. We left 29,498 city destinations unresolved rather than guessing which side of a boundary a ZIP code fell on. We counted each account once and kept accounts with missing assessments out of value sums. For licensed housing we required an active dwelling license on the exact account with dates supporting its status on December 2. Tax mail does not establish where an owner lives or where the money came from.
+
+We checked company titles separately, without selecting by mail. We compared the assessed owner and property with the grantee and recording details in the [transfer index](https://opendataphilly.org/datasets/real-estate-transfers/), excluding competing deeds. RAD Diversified REIT held direct assessed and deed title on 131 accounts across 60 tracts. Seven separately registered SFR3 LLCs held 105 accounts across 55 tracts. Annual filings documented a shared member, not a parent company or a controlling stake. Neither count is a complete portfolio.

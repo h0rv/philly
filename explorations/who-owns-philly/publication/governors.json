@@ -1,0 +1,22 @@
+{
+  "publication_type": "Public aggregate extract, not the archived original",
+  "selected_labels": 47,
+  "unique_current_candidate_registrations": 25,
+  "no_exact_current_registration_in_tested_spellings": 22,
+  "distinct_filings_with_reported_role": 21,
+  "monthly_role_rows": {
+    "Governor": 22,
+    "President": 5,
+    "Vice President": 1,
+    "Member": 2,
+    "Managing Member": 1,
+    "Organizer": 2,
+    "no role on row": 4
+  },
+  "verified_corporate_governors": 0,
+  "dated_annual_reports": [
+    {"report_year": 2025, "reports_examined": 0, "corporate_governor_count": null, "filing_compliance": null},
+    {"report_year": 2026, "reports_examined": 0, "corporate_governor_count": null, "filing_compliance": null}
+  ],
+  "caveat": "The researchers found no public bulk download or API for dated annual reports in the catalog they checked. They could not tell whether any company filed its report. A role in the monthly register does not establish ownership."
+}

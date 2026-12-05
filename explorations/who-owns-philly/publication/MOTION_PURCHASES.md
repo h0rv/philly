@@ -1,0 +1,7 @@
+# Purchases without a nearby mortgage recording
+
+Public method extract. We found no mortgage recorded on the same parcel within 30 days before or after 30,359 of 49,528 company purchases (61.3%). For buyers whose recorded names indicated individuals, the figure was 24,214 of 98,258 (24.6%). These are rates within each group, not shares of all unmatched purchases.
+
+We screened Philadelphia [real estate transfers](https://opendataphilly.org/datasets/real-estate-transfers/) from 2015 through October 16, 2026. We kept ordinary deeds for one property with at least $10,000 in consideration and evidence of full transfer tax. We excluded apparent related-party transfers, corrections and unclear title or unit matches. We required an exact assessment account and a supported residential building on the later assessment roll. The 217,636 qualifying purchases represented 162,202 accounts. Only 66 purchases were identifiable residential condos.
+
+We classified buyers from whole names on the deed, leaving ambiguous names unknown. For company buyers, the size cutoff was ten distinct qualifying accounts acquired under the same name since 2000 through the recording day, not ten homes held at once. The mortgage comparison included 216,524 purchases with a full recording window, including across New Year. We set aside 1,112 late purchases. Any ordinary mortgage on the account counted as a possible match, even without a confirmed borrower. No match does not mean a cash purchase. A match does not prove the mortgage paid for the home.

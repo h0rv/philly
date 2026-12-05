@@ -1,0 +1,124 @@
+{
+  "publication": "Company purchases over the same part of each year",
+  "unit": "Screened Philadelphia purchases recorded from January 1 through October 16 of each year. Buyers with unknown type remain in the annual denominator.",
+  "by_recording_year": [
+    {
+      "year": 2015,
+      "purchases": 13186,
+      "confirmed_company_purchases": 2523,
+      "unknown_buyer_purchases": 3593,
+      "confirmed_company_pct": 19.13393,
+      "company_pct_if_all_unknown_were_companies": 46.382527
+    },
+    {
+      "year": 2016,
+      "purchases": 15218,
+      "confirmed_company_purchases": 3002,
+      "unknown_buyer_purchases": 4213,
+      "confirmed_company_pct": 19.72664,
+      "company_pct_if_all_unknown_were_companies": 47.410961
+    },
+    {
+      "year": 2017,
+      "purchases": 16112,
+      "confirmed_company_purchases": 3515,
+      "unknown_buyer_purchases": 4551,
+      "confirmed_company_pct": 21.816038,
+      "company_pct_if_all_unknown_were_companies": 50.062066
+    },
+    {
+      "year": 2018,
+      "purchases": 16868,
+      "confirmed_company_purchases": 3655,
+      "unknown_buyer_purchases": 5050,
+      "confirmed_company_pct": 21.668248,
+      "company_pct_if_all_unknown_were_companies": 51.606592
+    },
+    {
+      "year": 2019,
+      "purchases": 16049,
+      "confirmed_company_purchases": 3709,
+      "unknown_buyer_purchases": 4866,
+      "confirmed_company_pct": 23.110474,
+      "company_pct_if_all_unknown_were_companies": 53.43012
+    },
+    {
+      "year": 2020,
+      "purchases": 13588,
+      "confirmed_company_purchases": 2803,
+      "unknown_buyer_purchases": 4294,
+      "confirmed_company_pct": 20.628496,
+      "company_pct_if_all_unknown_were_companies": 52.229909
+    },
+    {
+      "year": 2021,
+      "purchases": 12713,
+      "confirmed_company_purchases": 2665,
+      "unknown_buyer_purchases": 4192,
+      "confirmed_company_pct": 20.962794,
+      "company_pct_if_all_unknown_were_companies": 53.936915
+    },
+    {
+      "year": 2022,
+      "purchases": 21844,
+      "confirmed_company_purchases": 5285,
+      "unknown_buyer_purchases": 7388,
+      "confirmed_company_pct": 24.194287,
+      "company_pct_if_all_unknown_were_companies": 58.015931
+    },
+    {
+      "year": 2023,
+      "purchases": 12636,
+      "confirmed_company_purchases": 3052,
+      "unknown_buyer_purchases": 4374,
+      "confirmed_company_pct": 24.153213,
+      "company_pct_if_all_unknown_were_companies": 58.768598
+    },
+    {
+      "year": 2024,
+      "purchases": 12599,
+      "confirmed_company_purchases": 3064,
+      "unknown_buyer_purchases": 4627,
+      "confirmed_company_pct": 24.31939,
+      "company_pct_if_all_unknown_were_companies": 61.044527
+    },
+    {
+      "year": 2025,
+      "purchases": 12410,
+      "confirmed_company_purchases": 3488,
+      "unknown_buyer_purchases": 4302,
+      "confirmed_company_pct": 28.106366,
+      "company_pct_if_all_unknown_were_companies": 62.771958
+    },
+    {
+      "year": 2026,
+      "purchases": 11746,
+      "confirmed_company_purchases": 3223,
+      "unknown_buyer_purchases": 4208,
+      "confirmed_company_pct": 27.439128,
+      "company_pct_if_all_unknown_were_companies": 63.26409
+    }
+  ],
+  "mortgage_comparison": {
+    "measure": "Percent of eligible purchases with no mortgage recorded on the same parcel within 30 days either side. This does not establish cash payment. The adjusted rates give both buyer groups the same distribution of recording years and price bands.",
+    "unadjusted": [
+      {
+        "buyer_class": "company",
+        "eligible_purchases": 49528,
+        "no_parcel_mortgage": 30359,
+        "pct": 61.29664
+      },
+      {
+        "buyer_class": "individual",
+        "eligible_purchases": 98258,
+        "no_parcel_mortgage": 24214,
+        "pct": 24.643286
+      }
+    ],
+    "supported_cells": 36,
+    "pooled_weight_purchases": 147786,
+    "standardized_company_pct": 57.336351,
+    "standardized_individual_pct": 30.581226,
+    "standardized_difference_pp": 26.755125
+  }
+}

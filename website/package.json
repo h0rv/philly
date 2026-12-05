@@ -11,7 +11,7 @@
     "predev": "bun run sync:explorations",
     "dev": "astro dev",
     "prebuild": "bun run sync:explorations",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-property-publication.mjs",
     "preview": "astro preview"
   },
   "devDependencies": {

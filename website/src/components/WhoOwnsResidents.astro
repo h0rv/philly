@@ -1,0 +1,38 @@
+---
+import WhoOwnsBars from './WhoOwnsBars.astro';
+---
+<header data-fact="residents-reports" class="chapter-head">
+  <p class="eyebrow">On the block</p>
+  <h2>Where did residents keep reporting problems?</h2>
+  <p class="lede">Residents kept reporting housing problems at properties tied to the same small group of owners. Several calls can describe one problem.</p>
+</header>
+<div class="resident-spread"><section data-fact="residents-skew">
+  <p class="eyebrow">Where complaints clustered</p>
+  <WhoOwnsBars title="These owners drew a larger share of complaints than their share of properties" caption="We ranked owners by their 2024 complaints and followed the top 10% into the next year. Both bars compare them with all owners in the scattered group, including those with no complaints." source="Source: Philadelphia property accounts and 311 housing complaints from 2024 and 2025." rows={[
+    { label: 'Residential accounts', value: 22.7 },
+    { label: 'Housing complaints in 2025', value: 40.6 },
+  ]} />
+</section><section data-fact="residents-citations">
+  <p class="eyebrow">What inspectors found</p>
+  <WhoOwnsBars title="About a quarter of comparable complaints had a citation within 90 days" caption="In a separate comparison, inspectors cited violations after a similar share of complaints in both groups. We ranked owners using both years and matched complaints after purchase by area, housing type and issue." source="Source: Philadelphia 311 reports from 2024 and 2025 and same-case citations from Licenses and Inspections through March 31, 2026." rows={[
+    { label: 'Portfolios with the most reports (top 10%)', value: 28.4 },
+    { label: 'Owners with one property address', value: 26.1 },
+  ]} />
+</section></div>
+<div class="followup-notes"><div><h3>Which owners did we compare?</h3><p>We counted 2024 housing complaints to 311 for owners listed at five or more street addresses in at least five distinct locations. We counted residential property accounts, not apartments or tenants. A complaint alone does not establish a violation.</p></div>
+<aside class="field-note"><h3>How long did the City take?</h3><p data-fact="residents-closure">For the same issue in the same tract, we compared groups with at least five closed tickets. The City closed tickets in a median of 87.2 days for the top tenth and 87.7 days for owners with a single address. A closed ticket doesn’t tell us when a repair happened.</p></aside></div>
+<section aria-labelledby="myths">
+  <h3 id="myths">What the records say about four common claims</h3>
+  <dl class="claims">
+    <div data-fact="residents-addresses"><dt>“A fifth of owners hold 80% of the addresses.”</dt><dd>The <a href="#address-comparison">address chart</a> shows a much smaller share by recorded name.</dd></div>
+    <div data-fact="residents-homestead"><dt>“A rental license rules out a Homestead tax break.”</dt><dd>An owner can live in one unit and rent another. Of 5,187 properties with both records, 14 single-family homes warranted review after deed and license checks. Ten remained after excluding unclear deeds; neither count proves fraud.</dd></div>
+    <div data-fact="residents-land"><dt>“Public land resales were all flips.”</dt><dd>Of 49 resales during the period in the City’s closing register, 40 were Turn the Key affordable home purchases.</dd></div>
+    <div data-fact="residents-deeds"><dt>“Today’s owner got all those complaints.”</dt><dd>At one portfolio’s properties, 19 of 20 reports came before the company bought them.</dd></div>
+  </dl>
+</section>
+<style>
+  .claims { margin: 0; }
+  .claims > div { border-top: 1px solid var(--rule); padding-block: .75rem; }
+  .claims dt { font-weight: 650; }
+  .claims dd { margin: .25rem 0 0; }
+</style>

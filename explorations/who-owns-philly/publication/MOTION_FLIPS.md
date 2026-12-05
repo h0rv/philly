@@ -1,0 +1,7 @@
+# Homes resold within a year
+
+Public method extract. We found 2,093 pairs of sales on 2,045 Philadelphia residential parcels with no more than 365 days between recordings. The median increase in recorded price within a pair was $102,000. We kept the 85 pairs with a lower resale price and the 36 with no change. The 898 pairs resold within 180 days are included in the one-year count. Their median increase was $70,000.
+
+Both [deeds](https://opendataphilly.org/datasets/real-estate-transfers/) had to be recorded from January 1, 2018 through October 16, 2026. We required two screened single-property sales of at least $10,000, the same verified residential account and site, and an exact handoff from the first buyer to the second seller. We checked signing and recording order. We excluded ties, intervening or uncertain title changes, apparent related parties and known housing program sites. Of 61,545 purchases with a full year of follow-up after the extra deed checks, 2,064 (3.35%) had a qualifying resale. The full pair count includes 29 already resold before a full year could be observed.
+
+We matched building permit issuances at the same property strictly between recordings. Of the 2,093 pairs, 219 had a match, 1,870 had none and four were uncertain. Issuance does not prove work took place, and no matched permit does not rule out repairs. The price difference is before repairs, financing, taxes and selling costs. It is not profit, and a short hold does not establish wholesaling.

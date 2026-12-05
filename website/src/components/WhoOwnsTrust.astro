@@ -1,0 +1,26 @@
+---
+const relief = 'https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/';
+---
+<aside data-reader-help aria-labelledby="property-help" class="reader-help">
+  <h2 id="property-help">Look up your own property and tax relief</h2>
+  <p><a href="https://property.phila.gov/">Find your property on the City’s website</a> to see its assessment and owner of record. For help with your bill, start with the City program that fits your question.</p>
+  <ul>
+    <li><a href={`${relief}get-the-homestead-exemption/`}>Homestead Exemption</a> for a home you own and live in</li>
+    <li><a href="https://www.phila.gov/loop">Longtime Owner Occupants Program (LOOP)</a> for long-term owners facing a large assessment increase</li>
+    <li><a href={`${relief}#:~:text=freeze`}>Real Estate Tax Freeze programs</a> for eligible households</li>
+    <li><a href="https://www.phila.gov/oopa">Owner-Occupied Payment Agreement (OOPA)</a> to pay back taxes over time</li>
+  </ul>
+</aside>
+<footer data-reader-trust aria-labelledby="trust-heading" class="reader-trust">
+  <h2 id="trust-heading">About this reporting</h2>
+  <ul class="source-dates">
+    <li>We downloaded the City’s property assessments and rental licenses on December 2, 2026.</li>
+    <li>Deeds and mortgages: recordings through October 16, 2026.</li>
+    <li>Housing complaints: January 1, 2024 through December 31, 2025.</li>
+    <li>Code citations: through March 31, 2026.</li>
+    <li>Pennsylvania company register: December 3, 2026.</li>
+  </ul>
+  <p>We used software to match records and count them. AI tools helped write code and edit the text. We checked the published figures against saved copies of the research results.</p>
+  <p><a href="https://github.com/h0rv/philly/issues/new?title=Who%20owns%20Philly%3F%20Correction">Spot an error or outdated record?</a> Tell us which passage needs a correction and link to the public source. Reports are public. Please leave out personal addresses and contact details. We’ll check the source and note any change to a finding.</p>
+  <slot />
+</footer>

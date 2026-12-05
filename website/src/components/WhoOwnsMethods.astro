@@ -1,0 +1,62 @@
+---
+import { propertyMap } from '../../config/explorations.mjs';
+import { attachments as companyFiles } from '../lib/capital-pipelines.mjs';
+import { tables } from '../lib/money-in-motion.mjs';
+import { studyPath } from '../lib/property-reader.mjs';
+import { releaseList } from '../lib/property-sources.mjs';
+const releases = await releaseList();
+const buying = `${studyPath}money-in-motion/`;
+const company = `${studyPath}capital-pipelines/`;
+const publicDocs = 'https://github.com/h0rv/philly/blob/main/explorations/who-owns-philly/docs/';
+const sourceNote = `${publicDocs}PUBLIC_SOURCES.md`;
+const methods = [
+  ['Purchase and mortgage matching', 'PURCHASES'], ['Lender names', 'LENDERS'],
+  ['Mail and company records', 'ORIGINS'], ['Neighborhood boundaries', 'TRACTS'],
+  ['Resale dates and permits', 'FLIPS'], ['Comparable dates and prices', 'COMPARISON'],
+];
+---
+<details id="methodology" class="reader-methods" data-reader-methods>
+  <summary>Methodology, reproducibility &amp; raw archives</summary>
+    <p>We used the assessor's roll for holdings, deeds for purchases and recorded mortgages for debt. Each answers a different question. The downloads give the methods, group totals and maps. We leave out individual records and some values for small groups so the tables cannot be used to look up a home.</p>
+    <details id="holdings"><summary>How we counted owners, addresses and assessed value</summary>
+      <p>We grouped properties by the name on the roll, combining separate names only where we had independent records. We counted each street address once per group. For the dollar comparison, we ranked the groups again by their total assessments. A housing-only ranking can have different leaders.</p>
+      <ul><li><a href={`${sourceNote}#private-holdings-and-assessed-value`}>Which properties counted as private and how we ranked them</a></li>
+        <li><a href="https://cityofphiladelphia.github.io/carto-api-explorer/#opa_properties_public">City property assessment records</a></li>
+        <li><a href={`${sourceNote}#mail-and-neighborhood-estimates`}>Confirmed and unresolved mail destinations and neighborhood estimates</a></li>
+        <li><a href={studyPath + propertyMap.output}>Neighborhood and census tract map data (aggregate extract, JSON)</a></li>
+        <li><a href={`${publicDocs}METHODOLOGY.md#open-the-original-property-map`}>How to open the original address lookup map in the separate research checkout</a></li></ul>
+    </details>
+    <details id="conditions"><summary>Complaints, housing tax breaks and public land sales</summary>
+      <p>We selected owners by complaint count before checking the following year's reports. The inspection comparison used a separate group whose deed dates we could verify. We also checked license dates against deed dates and matched public land resales to settlement records.</p>
+      <ul><li><a href={`${sourceNote}#complaints-and-inspections`}>How we counted repeat complaints and matched citations</a></li>
+        <li><a href="https://cityofphiladelphia.github.io/carto-api-explorer/#case_investigations">City inspection records</a></li>
+        <li><a href={`${sourceNote}#housing-tax-breaks-and-public-land-sales`}>How we checked Homestead exemptions, rental licenses and Turn the Key sales</a></li></ul>
+    </details>
+    <details id="purchases"><summary>Purchases, mortgages and resales</summary>
+      <p>Sale prices come from recorded deeds. We measured each price change from the two deeds for the same property. To compare years, we stopped on the same calendar day in each year.</p>
+      <ul>{methods.map(([label,key]) => <li><a href={`${buying}sources/MOTION_${key}.md`}>{label}</a></li>)}</ul>
+      <h2>Download the comparison tables</h2>
+      <ul>{tables.map(([file,label]) => <li><a href={`${buying}tables/${file}`}>{label.replace('All 408 census tracts','Neighborhood comparisons by census tract')} ({file.endsWith('.csv') ? 'CSV' : 'JSON'})</a></li>)}</ul>
+      <p><a href={`${studyPath}methodology/figures/money-tracts.svg`}>Neighborhood changes in the transaction study (map)</a> · <a href={`${studyPath}methodology/figures/money-platforms.svg`}>Where named company interests appeared (map)</a></p>
+    </details>
+    <details id="resale-methods"><summary>Mortgage names and conditions after resale</summary>
+      <ul><li><a href={`${buying}sources/REVIEW_RESALES.md`}>How long we could follow each resale</a> · <a href={`${buying}records/review-resales.json`}>Results (JSON)</a></li>
+        <li><a href={`${buying}sources/REVIEW_MORTGAGES.md`}>How we checked lender identities</a> · <a href={`${buying}records/review-mortgages.json`}>Results (JSON)</a></li></ul>
+    </details>
+    <details id="company-records"><summary>Borrowers, mortgage assignments and company filings</summary>
+      <p>We kept the company on the deed separate from the borrower, lender and recipient of mortgage rights. The license and state filing notes give the records that would be needed to identify an equity owner.</p>
+      <p>These public extracts summarize the checks on company filings, licenses and lenders. They do not include the case lists from the research archives.</p>
+      <ul>{Array.from(companyFiles).filter(([file]) => !file.includes('REPLAY') && !file.includes('review-mortgages') && !file.includes('REVIEW_MORTGAGES')).map(([file,[,label]]) => <li><a href={company + file}>{label}</a></li>)}</ul>
+    </details>
+    <details id="reproduce"><summary>Reproduce the results offline</summary>
+      <p>In the separately held research checkout, run these checks in <code>explorations/who-owns-philly</code> with the original local files and locked environment. They read the archive members and compare the map and releases without replacing them.</p>
+      <pre><code>{'uv run --locked --offline python -m who_owns_philly.umbrella_snapshot\nuv run --locked --offline python -m who_owns_philly.review_snapshot'}</code></pre>
+      <ul><li><a href={`${buying}MONEY_IN_MOTION_REPLAY.md`}>Purchase and financing replay</a></li>
+        <li><a href={`${buying}RECORD_CHECKS_REPLAY.md`}>Mortgage and resale follow-up replay</a></li>
+        <li><a href={`${company}CORPORATE_UMBRELLAS_REPLAY.md`}>Company records replay</a></li>
+        <li><a href={`${sourceNote}#assessment-and-map-replay`}>Assessment and map replay</a></li></ul>
+      <h2>Original ZIP files and SHA-256 checksums</h2>
+      <p>These paths refer to the local research archives. The site serves the reviewed tables and notes above, not the parcel database or the working files.</p>
+      <ul>{releases.map(({label,digest,file}) => <li><strong>{label}</strong><br /><code>{file}</code><br /><code>{digest}</code></li>)}</ul>
+    </details>
+</details>

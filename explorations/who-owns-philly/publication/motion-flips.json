@@ -1,0 +1,188 @@
+{
+  "publication": "Short holds between two recorded sales",
+  "unit": "Pairs of screened purchase and resale deeds recorded from 2018 through partial 2026. The 180 day group is part of the 365 day group. Neighborhood counts rank sale pairs, not sale prices or profits.",
+  "by_holding_window": [
+    {
+      "max_holding_days": 180,
+      "sale_pairs": 898,
+      "distinct_properties": 882,
+      "median_days_between_recordings": 119.5,
+      "pairs_with_lower_resale_price": 38,
+      "pairs_with_unchanged_price": 19
+    },
+    {
+      "max_holding_days": 365,
+      "sale_pairs": 2093,
+      "distinct_properties": 2045,
+      "median_days_between_recordings": 201.0,
+      "pairs_with_lower_resale_price": 85,
+      "pairs_with_unchanged_price": 36
+    }
+  ],
+  "by_resale_year": [
+    {
+      "resale_year": 2018,
+      "window_days": 180,
+      "pairs": 102
+    },
+    {
+      "resale_year": 2019,
+      "window_days": 180,
+      "pairs": 152
+    },
+    {
+      "resale_year": 2020,
+      "window_days": 180,
+      "pairs": 91
+    },
+    {
+      "resale_year": 2021,
+      "window_days": 180,
+      "pairs": 69
+    },
+    {
+      "resale_year": 2022,
+      "window_days": 180,
+      "pairs": 175
+    },
+    {
+      "resale_year": 2023,
+      "window_days": 180,
+      "pairs": 79
+    },
+    {
+      "resale_year": 2024,
+      "window_days": 180,
+      "pairs": 88
+    },
+    {
+      "resale_year": 2025,
+      "window_days": 180,
+      "pairs": 111
+    },
+    {
+      "resale_year": 2026,
+      "window_days": 180,
+      "pairs": 31
+    },
+    {
+      "resale_year": 2018,
+      "window_days": 365,
+      "pairs": 156
+    },
+    {
+      "resale_year": 2019,
+      "window_days": 365,
+      "pairs": 355
+    },
+    {
+      "resale_year": 2020,
+      "window_days": 365,
+      "pairs": 264
+    },
+    {
+      "resale_year": 2021,
+      "window_days": 365,
+      "pairs": 207
+    },
+    {
+      "resale_year": 2022,
+      "window_days": 365,
+      "pairs": 350
+    },
+    {
+      "resale_year": 2023,
+      "window_days": 365,
+      "pairs": 216
+    },
+    {
+      "resale_year": 2024,
+      "window_days": 365,
+      "pairs": 228
+    },
+    {
+      "resale_year": 2025,
+      "window_days": 365,
+      "pairs": 232
+    },
+    {
+      "resale_year": 2026,
+      "window_days": 365,
+      "pairs": 85
+    }
+  ],
+  "top_five_neighborhoods_by_pair_count": [
+    {
+      "window_days": 180,
+      "volume_rank": 1,
+      "neighborhood": "West Oak Lane",
+      "pairs": 52
+    },
+    {
+      "window_days": 180,
+      "volume_rank": 2,
+      "neighborhood": "Olney",
+      "pairs": 36
+    },
+    {
+      "window_days": 180,
+      "volume_rank": 3,
+      "neighborhood": "Kingsessing",
+      "pairs": 33
+    },
+    {
+      "window_days": 180,
+      "volume_rank": 4,
+      "neighborhood": "Richmond",
+      "pairs": 29
+    },
+    {
+      "window_days": 180,
+      "volume_rank": 5,
+      "neighborhood": "Wissinoming",
+      "pairs": 27
+    },
+    {
+      "window_days": 365,
+      "volume_rank": 1,
+      "neighborhood": "West Oak Lane",
+      "pairs": 129
+    },
+    {
+      "window_days": 365,
+      "volume_rank": 2,
+      "neighborhood": "Olney",
+      "pairs": 70
+    },
+    {
+      "window_days": 365,
+      "volume_rank": 3,
+      "neighborhood": "Cobbs Creek",
+      "pairs": 69
+    },
+    {
+      "window_days": 365,
+      "volume_rank": 4,
+      "neighborhood": "Kingsessing",
+      "pairs": 68
+    },
+    {
+      "window_days": 365,
+      "volume_rank": 5,
+      "neighborhood": "Richmond",
+      "pairs": 66
+    }
+  ],
+  "geographic_coverage": [
+    {
+      "window_days": 180,
+      "all_pairs": 898,
+      "with_neighborhood": 898
+    },
+    {
+      "window_days": 365,
+      "all_pairs": 2093,
+      "with_neighborhood": 2093
+    }
+  ]
+}
